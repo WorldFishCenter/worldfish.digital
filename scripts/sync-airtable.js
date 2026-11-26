@@ -496,7 +496,9 @@ async function localise(attachment, kind, root, folder, stem, warnings) {
     const isLogo = kind === 'logo';
     const file = `${stem}.${isLogo ? 'png' : 'jpg'}`;
     try {
-        const pipeline = sharp(bytes)
+        // density: draw vector input (SVG) at ~4x its nominal size so the resize below has
+        // pixels to work with; withoutEnlargement would otherwise freeze it at 72dpi.
+        const pipeline = sharp(bytes, { density: 300 })
             .rotate() // bake in EXIF orientation before the metadata is dropped
             .resize({ width: isLogo ? LOGO_MAX_WIDTH : IMAGE_MAX_WIDTH, withoutEnlargement: true });
         const info = await (isLogo ? pipeline.png() : pipeline.flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true })).toFile(path.join(dir, file));

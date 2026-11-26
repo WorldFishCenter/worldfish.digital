@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import HeroVideo from '../sections/HeroVideo';
 import FeaturedCards from '../sections/FeaturedCards';
 import PortfolioBrowser from '../sections/PortfolioBrowser';
@@ -39,6 +40,7 @@ import Layout from '../layout/Layout';
 export default function HomePageClient({
     latestPosts,
     homepage,
+    entryRoutes,
     stripAreas,
     initiativeGroups,
     countryName,
@@ -53,6 +55,20 @@ export default function HomePageClient({
             <HeroVideo poster={homepage.hero.poster} sources={homepage.hero.sources}>
                 <h1 className="wfHeroHeadline">{homepage.hero.headline}</h1>
                 <p className="wfHeroSubline">{homepage.hero.subline}</p>
+                {/* Not calls to action: the four other axes of the same database, stated as
+                    counts so the first screen says how big the portfolio is as well as where
+                    to go into it. The impact-area bar below is the fifth. */}
+                {entryRoutes.length > 0 && (
+                    <ul className="wfHeroWays">
+                        {entryRoutes.map((route) => (
+                            <li key={route.href}>
+                                <Link href={route.href} className="wfHeroWay">
+                                    {route.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                )}
                 <p className="wfHeroCredit">{homepage.hero.posterCredit}</p>
             </HeroVideo>
 

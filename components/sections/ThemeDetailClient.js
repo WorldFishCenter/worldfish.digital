@@ -30,6 +30,7 @@ export default function ThemeDetailClient({ theme }) {
     const empty = products.length === 0 && projects.length === 0 && outcomes.length === 0;
 
     const groups = toolsByInitiative({ products, projects });
+    const shownInitiatives = groups.filter((group) => group.initiative).length;
 
     // An impact area is an aggregate, so its orienting facts are counts and places.
     const heroFacts = empty
@@ -59,9 +60,13 @@ export default function ThemeDetailClient({ theme }) {
                     <div className="container">
                         {/* A zero count is noise, not information: a cross-cutting area
                             with no initiative of its own should not announce "0 initiatives". */}
+                        {/* Counts what the list below actually renders. An initiative
+                            tagged to this area whose products are tagged to other areas has
+                            no block here, so counting `projects` claimed work the page then
+                            did not show. */}
                         <p className="wfPaperKicker">
                             {[
-                                projects.length && count(projects.length, 'initiative'),
+                                shownInitiatives && count(shownInitiatives, 'initiative'),
                                 products.length && itemCount(products.length),
                             ]
                                 .filter(Boolean)
@@ -69,10 +74,10 @@ export default function ThemeDetailClient({ theme }) {
                         </p>
                         <div className="wfPaperHead">
                             <h2 className="wfPaperTitle">
-                                {projects.length > 0 ? 'The work in this area' : "What's in this area"}
+                                {shownInitiatives > 0 ? 'The work in this area' : "What's in this area"}
                             </h2>
                             <p className="wfPaperLead">
-                                {projects.length > 0
+                                {shownInitiatives > 0
                                     ? 'Each funded initiative contributing here, with what it produced. All of it is open to reuse — that is the point of listing it rather than rebuilding it.'
                                     : 'Everything tagged to this area. All of it is open to reuse — that is the point of listing it rather than rebuilding it.'}
                             </p>

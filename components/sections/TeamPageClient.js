@@ -16,7 +16,7 @@ export default function TeamPageClient({ team }) {
                     </div>
                 </div>
             </section>
-            <section className="section-box wfSectionDark wfPadSection">
+            <section className="section-box wfSectionPaper wfPadSection">
                 <div className="container">
                     <div className="row">
                         {team.map((member) => (

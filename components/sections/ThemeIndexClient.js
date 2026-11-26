@@ -13,15 +13,15 @@ export default function ThemeIndexClient({ themes }) {
                                 Work across aquatic food systems is organised by the impact it
                                 contributes to, using the same areas as the portfolio database — plus
                                 shared infrastructure, which is listed separately because it serves all
-                                of them. Each area lists the initiatives behind it, the tools they
-                                produced and the countries they run in. Areas with nothing tagged yet are
+                                of them. Each area lists the initiatives behind it, the products and
+                                services they produced, and the countries they run in. Areas with nothing tagged yet are
                                 shown rather than hidden.
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
-            <section className="section-box wfSectionDark wfPadSection">
+            <section className="section-box wfSectionPaper wfPadSection">
                 <div className="container">
                     <ThemeIndexList themes={themes} showStats />
                 </div>

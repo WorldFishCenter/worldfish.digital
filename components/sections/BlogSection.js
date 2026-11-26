@@ -7,7 +7,7 @@ function BlogSection({ latestPosts, data, viewAllHref = '/blog' }) {
     const { title, subtitle, ctaLabel } = data;
 
     return (
-        <section className="section-box wfSectionDark wfPadSection">
+        <section className="section-box wfSectionPaper wfPadSection">
             <div className="container">
                 <div className="row">
                     <div className="col-lg-8">

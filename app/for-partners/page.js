@@ -1,5 +1,5 @@
 import ForPartnersClient from '@/components/sections/ForPartnersClient';
-import { getThemes, getProducts, getProjects } from '@/lib/portfolio';
+import { getProducts, getProjects } from '@/lib/portfolio';
 import { productHref } from '@/lib/routes.mjs';
 import { DEFAULT_METADATA } from '@/lib/constants';
 import settingsData from '@/content/global/settings.json';
@@ -26,7 +26,6 @@ export default function ForPartnersPage() {
 
     return (
         <ForPartnersClient
-            themes={getThemes()}
             funders={funders}
             audiences={audiences}
             contactEmails={settingsData.footer.contactEmails}

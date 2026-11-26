@@ -69,7 +69,7 @@
       "name": "Malaysia",
       "flagSrc": "https://upload.wikimedia.org/wikipedia/commons/6/66/Flag_of_Malaysia.svg",
       "image": null,
-      "description": "Peskas is being adapted for Malaysia's diverse coastal and marine fisheries systems. Building on lessons learned from Timor-Leste, the Malaysian implementation focuses on integrating with existing fisheries management frameworks while maintaining the platform's core open-source principles and user-centered design approach.",
+      "description": "WorldFish's headquarters in Penang includes the breeding station for its GIFT tilapia programme, where pondside data collection is being tested.",
       "ctaLabel": "",
       "ctaHref": ""
     },
@@ -142,6 +142,15 @@
       "flagSrc": "https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Colombia.svg",
       "image": null,
       "description": "A pipeline geography for small-scale fisheries digital advocacy work.",
+      "ctaLabel": "",
+      "ctaHref": ""
+    },
+    {
+      "slug": "bangladesh",
+      "name": "Bangladesh",
+      "flagSrc": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Flag_of_Bangladesh.svg",
+      "image": null,
+      "description": "WorldFish's carp genetic improvement programme at Talbaria is where pondside data collection is being extended next.",
       "ctaLabel": "",
       "ctaHref": ""
     }

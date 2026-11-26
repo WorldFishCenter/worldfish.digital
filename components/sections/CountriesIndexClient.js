@@ -20,15 +20,13 @@ function toItems(countries) {
             ]
                 .filter(Boolean)
                 .join(' · ') || null,
+        // Global has no flag. The slot is kept and left empty so every name on the list
+        // starts at the same x, rather than one row hanging 48px to the left of the rest.
         leading: country.flagSrc ? (
-            <Image
-                src={country.flagSrc}
-                alt=""
-                width={30}
-                height={20}
-                unoptimized
-            />
-        ) : null,
+            <Image src={country.flagSrc} alt="" width={30} height={20} unoptimized />
+        ) : (
+            <span className="wfEntityLeadBlank" aria-hidden="true" />
+        ),
     }));
 }
 
@@ -56,7 +54,9 @@ export default function CountriesIndexClient({ countries, markers }) {
                     </div>
                 </section>
             )}
-            <section className="section-box wfSectionDark wfPadSection">
+            {/* The globe above stays dark: it is a rendered artefact, which is what the
+                dark surface is for. The list is reading matter, so it sits on paper. */}
+            <section className="section-box wfSectionPaper wfPadSection">
                 <div className="container">
                     <div className="row">
                         <div className="col-lg-9">

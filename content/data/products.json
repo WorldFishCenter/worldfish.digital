@@ -2,167 +2,24 @@
   "_comment": "Generated from Airtable by scripts/sync-airtable.js. Edit in Airtable, not here.",
   "products": [
     {
-      "slug": "fasa-feed-formulation-app",
-      "name": "FASA feed formulation app",
-      "summary": "An Android app that works out the cheapest feed mix meeting a species' nutritional needs from the ingredients a farmer can actually get locally.",
-      "description": "Least-cost feed formulation is a constrained optimisation problem — hit the nutrient targets, respect the inclusion limits, minimise cost — normally solved by a feed nutritionist with specialist software. The app solves it on a phone, using a simplex solver over three reference databases bundled with it.\n\nIt also carries a simpler daily feed-ration calculator: stock count and average fish weight in, feed quantity out, using species- and weight-banded feeding schedules.\n\nBuilt in Flutter for Android, which is the realistic device for the intended user.",
-      "type": "Application",
-      "status": "Prototype",
-      "impactAreas": [
-        "Productive Aquaculture",
-        "Climate Adaptation"
-      ],
-      "thematicAreas": [
-        "Aquaculture",
-        "Climate",
-        "Digital & AI"
-      ],
-      "themeSlugs": [
-        "productive-aquaculture",
-        "climate-adaptation"
-      ],
-      "countrySlugs": [
-        "kenya",
-        "nigeria",
-        "zambia"
-      ],
-      "projectSlugs": [
-        "fasa"
-      ],
-      "audiences": [
-        "Aquaculture Farmer",
-        "Extension Officer / NGO",
-        "Private Sector"
-      ],
-      "readiness": "3 — Validated in lab",
-      "sdgs": [],
-      "productLead": "Mountain Dev",
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": null,
-      "docsUrl": null,
-      "openSource": false,
-      "licence": null,
-      "dataAvailability": null,
-      "reuse": "The simplex formulation engine is species-agnostic — give it different nutrient targets and ingredient costs and it solves for any animal feed, not only fish. The offline-first Android design also transfers to any advisory tool meant for farmers with intermittent connectivity.",
-      "limitations": "Still at prototype stage, not deployed with farmers. Formulation quality depends entirely on having current local ingredient prices, which the bundled databases do not carry. The legacy feeding-schedule tables in the code are in Bengali and come from an earlier Bangladesh app — they are not the sub-Saharan Africa target context.",
-      "hero": null,
-      "screenshots": [],
-      "logo": null,
-      "video": null,
-      "publications": [],
-      "datasetUrl": null
-    },
-    {
-      "slug": "ficd-ingredient-composition",
-      "name": "FICD — feed ingredient composition database",
-      "summary": "What is actually in each feed ingredient — the nutrient composition of the raw materials a feed can be built from.",
-      "description": "Around 222,000 rows of ingredient-by-nutrient quantities. Paired with the species specifications, this is the other half of what a formulation engine needs: what you are aiming for, and what you have to aim with.\n\nIngredients are keyed by code, which is what lets the app map between the specification side and the composition side.",
-      "type": "Data Product",
-      "status": "Prototype",
-      "impactAreas": [
-        "Productive Aquaculture"
-      ],
-      "thematicAreas": [
-        "Aquaculture"
-      ],
-      "themeSlugs": [
-        "productive-aquaculture"
-      ],
-      "countrySlugs": [],
-      "projectSlugs": [
-        "fasa"
-      ],
-      "audiences": [
-        "Researcher / Scientist",
-        "Private Sector"
-      ],
-      "readiness": "4 — Validated in controlled field conditions",
-      "sdgs": [],
-      "productLead": null,
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": null,
-      "docsUrl": null,
-      "openSource": false,
-      "licence": null,
-      "dataAvailability": "Internal only",
-      "reuse": "Ingredient composition is not fisheries-specific — the same reference data serves livestock feed work, nutrition research and any cost-of-diet modelling.",
-      "limitations": "Large and not currently published. Carries composition but not prices, which are local, volatile, and the thing that actually determines a least-cost result.",
-      "hero": null,
-      "screenshots": [],
-      "logo": null,
-      "video": null,
-      "publications": [],
-      "datasetUrl": null
-    },
-    {
-      "slug": "peskas-website",
-      "name": "peskas.org website",
-      "summary": "The public home of the Peskas platform — what it is, how it works, and the way in to every country portal.",
-      "description": "Carries the platform's own explanation of itself plus the blog, and links to every country deployment. It reads no Peskas data of its own, which keeps it independent of pipeline changes.",
-      "type": "Platform",
-      "status": "Available for use",
-      "impactAreas": [
-        "Sustainable Fisheries"
-      ],
-      "thematicAreas": [
-        "Fisheries",
-        "Digital & AI"
-      ],
-      "themeSlugs": [
-        "sustainable-fisheries"
-      ],
-      "countrySlugs": [
-        "global"
-      ],
-      "projectSlugs": [
-        "peskas"
-      ],
-      "audiences": [
-        "Researcher / Scientist",
-        "Donor / Investor",
-        "Government Fisheries Officer"
-      ],
-      "readiness": "9 — Widely used and sustained",
-      "sdgs": [],
-      "productLead": null,
-      "contactEmail": null,
-      "url": "https://peskas.org/",
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.show",
-      "docsUrl": null,
-      "openSource": true,
-      "licence": null,
-      "dataAvailability": "Not applicable",
-      "reuse": "A content-managed site with no data dependency — straightforward to fork for another platform that needs a public front door.",
-      "limitations": null,
-      "hero": null,
-      "screenshots": [],
-      "logo": null,
-      "video": null,
-      "publications": [],
-      "datasetUrl": null
-    },
-    {
-      "slug": "validation-app",
+      "slug": "peskas-management-app",
       "name": "Peskas Management Platform",
-      "summary": "Where fisheries staff review flagged survey records and decide what is good data — the human check between collection and publication.",
-      "description": "Country pipelines flag suspect survey records and score enumerators; this portal presents those flags to a reviewer, records their decision, and writes it back to both the database and KoboToolbox so the pipelines respect it on the next run.\n\nIt is the reason Peskas numbers can be defended: every published figure has passed a named reviewer, and the decision is stored rather than applied once and forgotten.",
+      "summary": "The working space for the fisheries staff behind Peskas, where they review survey records flagged as likely errors, follow data collection, and download checked data and reports.",
+      "description": "Each Peskas country pipeline checks every landing survey for likely errors, such as an impossible catch weight or a missing price, and flags the records that fail. The Management Platform shows those flags to the survey coordinators and fisheries officers responsible. They open the full submission, approve or reject it, and the decision is saved to the database and to KoboToolbox. The pipelines read the decisions on their next run, so a rejected record never reaches the published data.\nThe platform also shows how many records each enumerator submits and how often they are flagged. Users can download raw or validated landings and monthly district estimates as CSV or as an Excel analysis workbook. Data Academy, a set of short R lessons that run in the browser, teaches analysis on the country's own data.\nAccess is by invitation, and each account sees only its own surveys and, where needed, its own districts. It covers Timor-Leste, Kenya, Zanzibar and Mozambique, in English, Portuguese and Swahili.",
       "type": "Application",
       "status": "Available for use",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
         "Fisheries",
         "Digital & AI"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
+        "timor-leste",
         "kenya",
         "zanzibar",
         "mozambique"
@@ -172,23 +29,27 @@
       ],
       "audiences": [
         "Government Fisheries Officer",
-        "Field Enumerator / Data Collector"
+        "Researcher / Scientist"
       ],
       "readiness": "7 — Proven in several settings",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.zanzibar.validation",
+      "contactEmail": "peskas.platform@gmail.com",
+      "url": "https://management.peskas.org/",
+      "repoUrl": "https://github.com/WorldFishCenter/peskas.management",
       "docsUrl": null,
       "openSource": true,
-      "licence": null,
+      "licence": "CC-BY-NC-4.0",
       "dataAvailability": "Internal only",
-      "reuse": "The flag-review-writeback loop is generic: any survey programme that produces suspect records and needs a documented human decision could reuse the pattern, and much of the interface.",
-      "limitations": "Tied to the Peskas validation flag schema. Flag numbers are permanent by design — they can be appended to but never renumbered or reused.",
+      "reuse": "The review loop, in which automatic checks flag records, a named person decides, and the decision is stored where the pipeline reads it, suits any survey programme that needs a record of who accepted which data. The in-browser R lessons on real data can be reused for training wherever data is served through an API.",
+      "limitations": "Records that pass the automatic checks are published without human review; only flagged records are reviewed. Tied to the Peskas flag codes and survey structure. No self sign-up.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/peskas-management-app-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
       "publications": [],
       "datasetUrl": null
@@ -196,22 +57,23 @@
     {
       "slug": "timor-portal",
       "name": "Peskas Timor-Leste portal",
-      "summary": "Timor-Leste's national fisheries portal — the public face of the country's catch and effort statistics.",
-      "description": "A separate portal from the multi-country dashboard, reflecting that Timor-Leste was the first deployment and has its own data route and public bucket. Version 2, replacing the original Shiny application.",
+      "summary": "Timor-Leste's public small-scale fisheries portal: catch, revenue, prices, species, nutrients and fishing activity by municipality, in English, Tetum and Portuguese.",
+      "description": "The portal publishes the national fisheries statistics produced by the Peskas Timor-Leste data pipeline with the Ministry of Agriculture, Livestock, Fisheries and Forestry. Its pages cover catch and revenue over time and by municipality, market prices and how catch is kept on board, the species landed, the nutrients the catch supplies set against people's daily needs, and a map of fishing activity from boats carrying GPS trackers, by gear and year.\nMonths with too few surveys in a municipality are filled by a statistical model and marked as estimated. The data updates daily from a public data store, and the same figures are released each month as an open dataset on Harvard Dataverse.\nIt is separate from the Peskas country dashboards used in Zanzibar, Kenya and Mozambique because Timor-Leste has its own estimation model and its own data release.",
       "type": "Dashboard",
       "status": "Available for use",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Environmental health & biodiversity",
+        "Nutrition, health & food security"
       ],
       "thematicAreas": [
         "Fisheries",
+        "Nutrition",
         "Digital & AI",
         "Policy"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "environmental-health-biodiversity",
+        "nutrition-health-food-security"
       ],
       "countrySlugs": [
         "timor-leste"
@@ -226,132 +88,55 @@
       "readiness": "9 — Widely used and sustained",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
+      "contactEmail": "peskas.platform@gmail.com",
       "url": "https://timor.peskas.org/",
       "repoUrl": "https://github.com/WorldFishCenter/peskas.timor.portal.v2",
       "docsUrl": null,
       "openSource": true,
-      "licence": null,
+      "licence": "CC-BY-NC-4.0",
       "dataAvailability": "Open / Public",
-      "reuse": "Timor's data is public, which makes this the easiest Peskas deployment to point someone at as a working example.",
-      "limitations": "Separate from the multi-country dashboard; changing one does not update the other.",
+      "reuse": "The nutrition view, which turns landed catch into the share of people's daily nutrient needs it covers, could be added for any Peskas country that records species and weights. The portal reads static files from public storage, so it is cheap to host and simple to copy.",
+      "limitations": "Estimated months come from a model, not from surveys. Gear on the fishing-activity map is predicted by a model rather than recorded on the boat. Figures are calculated differently from the other Peskas countries, so they are not directly comparable.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/timor-portal-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
-      "publications": [],
-      "datasetUrl": null
-    },
-    {
-      "slug": "mozambique-data-pipeline",
-      "name": "Peskas Mozambique data pipeline",
-      "summary": "Processes Mozambique's landing surveys into validated fisheries data, run with the national fisheries authority DINAPA.",
-      "description": "Handles the DINAPA and Lurio survey form chains. Built on the shared Coasts library, which is why Mozambique could be stood up without building a monitoring system from scratch.\n\nDINAPA is Mozambique's National Directorate of Fisheries and Aquaculture; it replaced ADNAP, and the old name survives in code identifiers while published text says DINAPA.",
-      "type": "Data Pipeline",
-      "status": "Available for use",
-      "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+      "publications": [
+        {
+          "label": "Fishery nutrient profiles provide practical guidance for nutrition-sensitive small-scale fisheries management in Timor-Leste (Nature Food, 2026)",
+          "href": "https://doi.org/10.1038/s43016-026-01313-4"
+        },
+        {
+          "label": "A supply and demand intervention increased fish consumption among rural women: a randomized, controlled trial (PLOS One, 2026)",
+          "href": "https://doi.org/10.1371/journal.pone.0340861"
+        },
+        {
+          "label": "Timor-Leste landings dataset on Harvard Dataverse",
+          "href": "https://doi.org/10.7910/DVN/IQUWCJ"
+        }
       ],
-      "thematicAreas": [
-        "Fisheries",
-        "Digital & AI"
-      ],
-      "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
-      ],
-      "countrySlugs": [
-        "mozambique"
-      ],
-      "projectSlugs": [
-        "peskas"
-      ],
-      "audiences": [
-        "Government Fisheries Officer",
-        "Researcher / Scientist"
-      ],
-      "readiness": "7 — Proven in several settings",
-      "sdgs": [],
-      "productLead": null,
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.mozambique.data.pipeline",
-      "docsUrl": null,
-      "openSource": true,
-      "licence": null,
-      "dataAvailability": "Restricted — on request",
-      "reuse": "The clearest demonstration of the reuse argument: the most recent country deployment, built on shared components rather than from scratch.",
-      "limitations": "Specific to the DINAPA and Lurio form chains. Catch and revenue are raised by boat type alone here, unlike the other countries.",
-      "hero": null,
-      "screenshots": [],
-      "logo": null,
-      "video": null,
-      "publications": [],
-      "datasetUrl": null
-    },
-    {
-      "slug": "paff-feed-formulations",
-      "name": "PAFF — practical aquaculture feed formulation database",
-      "summary": "Worked feed formulations for farmed species, with the resulting nutrient composition — known-good recipes to check an optimiser against.",
-      "description": "Holds ingredient inclusion percentages per species and growth stage, keyed to IAFFD ingredient codes, alongside the calculated nutrient composition each formulation produces.\n\nIts role is validation: a solver can produce a mathematically optimal mix that no feed mill would actually make. Worked formulations are the sanity check.\n\nUse of IAFFD codes matters — it means the formulations are expressed in a vocabulary used outside WorldFish.",
-      "type": "Data Product",
-      "status": "Prototype",
-      "impactAreas": [
-        "Productive Aquaculture"
-      ],
-      "thematicAreas": [
-        "Aquaculture"
-      ],
-      "themeSlugs": [
-        "productive-aquaculture"
-      ],
-      "countrySlugs": [],
-      "projectSlugs": [
-        "fasa"
-      ],
-      "audiences": [
-        "Researcher / Scientist",
-        "Private Sector",
-        "Extension Officer / NGO"
-      ],
-      "readiness": "4 — Validated in controlled field conditions",
-      "sdgs": [],
-      "productLead": null,
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": null,
-      "docsUrl": null,
-      "openSource": false,
-      "licence": null,
-      "dataAvailability": "Internal only",
-      "reuse": "Directly usable as a starting formulation by a feed producer without running any optimisation at all — which for many smallholder contexts is the more realistic route.",
-      "limitations": "Covers the main farmed species and stages, not every species in the specification database.",
-      "hero": null,
-      "screenshots": [],
-      "logo": null,
-      "video": null,
-      "publications": [],
-      "datasetUrl": null
+      "datasetUrl": "https://doi.org/10.7910/DVN/IQUWCJ"
     },
     {
       "slug": "tracks-app",
       "name": "Peskas Tracks",
-      "summary": "A mobile app that shows fishers their own trips — where they went, how long they fished — giving the data back to the people who generate it.",
-      "description": "Built on the GPS tracks collected by boat-mounted units, combined with self-reported catch and seabed depth. Fishers can see which grounds are most productive, review their own performance, and use the record as evidence of their livelihood when dealing with buyers, government schemes or financial services.\n\nMost fisheries monitoring extracts data from fishers. This returns it.",
+      "summary": "A web app where small-scale fishers see the trips their boat's GPS tracker records, report what they caught, and compare their fishing with their community.",
+      "description": "Fisheries monitoring usually takes data from fishers and gives little back. Peskas Tracks gives fishers in the Peskas countries their own records. After signing in with their tracker number or boat name, a fisher sees a map of each trip with its route, duration and speed, and where the boat is now.\nAfter a trip they can report their catch with photos, including trips that caught nothing, and save private waypoints such as their port, anchorages and fishing grounds. A comparison page sets their catch and effort against the average for their landing site, recalculated daily. Fishers without a tracker can register and record trips with their phone's location.\nIt is available in English, Portuguese and Swahili. Android and iOS versions have been built but are not yet in the app stores, so today it is used in the browser at tracks.peskas.org, where a demo mode with anonymised tracks shows how it works.",
       "type": "Application",
       "status": "Available for use",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Resilient Livelihoods"
+        "Poverty reduction, livelihoods & jobs"
       ],
       "thematicAreas": [
         "Fisheries",
         "Digital & AI"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "resilient-livelihoods"
+        "poverty-reduction-livelihoods-jobs"
       ],
       "countrySlugs": [
         "zanzibar",
@@ -362,24 +147,27 @@
         "peskas"
       ],
       "audiences": [
-        "Field Enumerator / Data Collector",
-        "Government Fisheries Officer"
+        "Fisher"
       ],
       "readiness": "7 — Proven in several settings",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
+      "contactEmail": "peskas.platform@gmail.com",
       "url": "https://tracks.peskas.org/",
-      "repoUrl": "https://github.com/WorldFishCenter/tracks-explorer",
+      "repoUrl": "https://github.com/WorldFishCenter/peskas.tracks.app",
       "docsUrl": null,
       "openSource": true,
-      "licence": null,
+      "licence": "CC-BY-NC-4.0",
       "dataAvailability": "Restricted — on request",
-      "reuse": "The give-the-data-back pattern transfers to any programme collecting from individuals — and it is what makes continued participation make sense for the fisher rather than only for the researcher.",
-      "limitations": "Requires a boat to carry a GPS tracker, so it only reaches the tracked part of a fleet.",
+      "reuse": "Returning tracked data to the people who generate it, with a way to add their own catch, transfers to any programme that tracks individual boats. The catch reports fishers submit are also a source of landings data that does not depend on enumerators.",
+      "limitations": "Not yet published in the app stores. Catch reports are self-reported and are not checked the way enumerator surveys are. The community comparison depends on how many fishers at each landing site use the app.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/tracks-app-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
       "publications": [
         {
@@ -390,46 +178,46 @@
       "datasetUrl": null
     },
     {
-      "slug": "kenya-data-pipeline",
-      "name": "Peskas Kenya data pipeline",
-      "summary": "Processes Kenya's catch, price and landing surveys into validated fisheries data for national institutions and the BMU dashboard.",
-      "description": "Handles the WCS catch and price surveys and the KEFS survey programme, each with its own KoboToolbox form chain. Built on the shared Coasts library, so improvements made for Zanzibar or Mozambique arrive here too.",
-      "type": "Data Pipeline",
-      "status": "Available for use",
+      "slug": "adaptation-options-catalogue",
+      "name": "Aquatic food adaptation options catalogue",
+      "summary": "A searchable catalogue of climate adaptation options for fisheries, aquaculture and mariculture, each described with its trade-offs, risks, gender and inclusion notes, and examples in practice.",
+      "description": "People planning climate adaptation for aquatic food systems find the options scattered across reports and papers. This catalogue gathers them in one place: about 47 options so far, from climate-resilient fish strains and pond water management to mangrove and aquaculture integration, early warning systems, climate risk insurance and adaptive co-management.\nOptions can be searched or filtered by climate hazard, sector, stage of the value chain and ecosystem. Each one opens to a fuller description with its trade-offs and risks of maladaptation, notes on gender and social inclusion, tools and guides, examples of the option in practice, and references.\nThe content is curated by WorldFish in a database that the site reads directly, so options can be added or corrected without changing the site.",
+      "type": "Data Product",
+      "status": "Prototype",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Climate adaptation & mitigation"
       ],
       "thematicAreas": [
-        "Fisheries",
-        "Digital & AI"
+        "Climate",
+        "Aquaculture",
+        "Fisheries"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "climate-adaptation-mitigation"
       ],
       "countrySlugs": [
-        "kenya"
+        "global"
       ],
       "projectSlugs": [
-        "peskas"
+        "climate-resilient"
       ],
       "audiences": [
-        "Government Fisheries Officer",
-        "Researcher / Scientist"
+        "Researcher / Scientist",
+        "Extension Officer / NGO",
+        "Donor / Investor"
       ],
-      "readiness": "8 — Fully proven and available",
+      "readiness": "3 — Validated in lab",
       "sdgs": [],
       "productLead": null,
       "contactEmail": null,
       "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.kenya.data.pipeline",
+      "repoUrl": "https://github.com/WorldFishCenter/aquatic-food-options",
       "docsUrl": null,
-      "openSource": true,
+      "openSource": false,
       "licence": null,
-      "dataAvailability": "Restricted — on request",
-      "reuse": "A thin country package over the shared Coasts library — this is what 'adding a country' actually looks like in practice, and the best model to copy for a new one.",
-      "limitations": "Specific to the WCS and KEFS survey forms; a different survey design needs its own ingestion step.",
+      "dataAvailability": "Internal only",
+      "reuse": "The structure (options tagged by hazard, sector, value-chain stage and ecosystem, each with trade-offs, inclusion notes and evidence) suits any catalogue of interventions, and the site can be pointed at another database with the same fields.",
+      "limitations": "A prototype, not yet hosted publicly. Short descriptions are still drafts, and the evidence of each option's effect is still being checked, so it is not shown. No licence yet for the code or the content.",
       "hero": null,
       "screenshots": [],
       "logo": null,
@@ -438,59 +226,109 @@
       "datasetUrl": null
     },
     {
-      "slug": "asns-nutrition-specifications",
-      "name": "ASNS — aquaculture nutrition specification database",
-      "summary": "What each farmed aquatic species needs nutritionally, broken down by production system and growth stage — the target any feed formulation has to hit.",
-      "description": "Around 50,000 rows covering species from carp and tilapia to salmon, shrimp, abalone and eel, each with nutrient specifications by production system and stage weight, expressed as minimum, maximum or exact restrictions.\n\nThis is the constraint set in a least-cost formulation: without it, optimising feed cost has nothing to optimise against.",
+      "slug": "aquatic-food-ontology",
+      "name": "Aquatic Food Ontology (AQFO)",
+      "summary": "A shared vocabulary of defined terms, each with a permanent identifier, for describing aquaculture and small-scale fisheries data so that datasets from different surveys and farms can be combined.",
+      "description": "Surveys, farm records and research datasets on aquatic foods each use their own names for the same things, such as pond types, feeds, fish life stages or water-quality measures, which makes them hard to pool. AQFO defines those terms once, each with a permanent web identifier, in two domains: aquaculture and small-scale fisheries.\nWorldFish developed it with the Alliance of Bioversity International and CIAT, originally for data from the CGIAR Initiative on Aquatic Foods. It is published on AgroPortal, the repository for agri-food ontologies, under a CC BY 4.0 licence. The Peskas Timor-Leste data pipeline aligned its variables to AQFO in 2024.",
+      "type": "Other",
+      "status": "Being piloted",
+      "impactAreas": [],
+      "thematicAreas": [
+        "Aquaculture",
+        "Fisheries",
+        "Digital & AI"
+      ],
+      "themeSlugs": [
+        "shared-infrastructure"
+      ],
+      "countrySlugs": [
+        "global"
+      ],
+      "projectSlugs": [],
+      "audiences": [
+        "Researcher / Scientist"
+      ],
+      "readiness": "6 — Demonstrated at scale in one setting",
+      "sdgs": [],
+      "productLead": null,
+      "contactEmail": null,
+      "url": "https://w3id.org/aqfo",
+      "repoUrl": "https://github.com/WorldFishCenter/fish-ontology",
+      "docsUrl": null,
+      "openSource": true,
+      "licence": "CC-BY-4.0",
+      "dataAvailability": "Open / Public",
+      "reuse": "Survey designers can map the variables in their KoboToolbox or ODK forms to AQFO identifiers, so their data lines up with other datasets that use it. New terms can be proposed through the GitHub repository.",
+      "limitations": "No documentation beyond the ontology file itself. Last updated in December 2024. One known user so far.",
+      "hero": null,
+      "screenshots": [],
+      "logo": null,
+      "video": null,
+      "publications": [],
+      "datasetUrl": null
+    },
+    {
+      "slug": "iaffd-machine-readable",
+      "name": "IAFFD feed formulation data, machine-readable",
+      "summary": "The International Aquaculture Feed Formulation Database (IAFFD), converted by WorldFish into tidy, machine-readable tables that the FASA feed formulation engine reads.",
+      "description": "The International Aquaculture Feed Formulation Database (IAFFD) is an open reference for aquaculture feeds, developed by a group of academic and industry partners in which WorldFish is a supporting partner. It has three parts: the nutrient requirements of farmed species by production system and growth stage, the nutrient composition of feed ingredients, and worked practical feed formulations. WorldFish did not create this data.\nWhat WorldFish did is make it usable by software. IAFFD's web exports are laid out for people to read, with notes above the headers, display column names and one wide row per ingredient. A conversion script turns the requirements and the ingredient composition into tidy tables with consistent names, and a crosswalk links each nutrient requirement to the matching composition value, so a program can check a recipe against a requirement automatically. The current versions are 11.1 (July 2026) for requirements and ingredients and 6.0 (December 2025) for the worked formulations.\nThe FASA feed formulation engine reads the requirements and the ingredient composition to build recipes, and uses the worked formulations as its test.",
       "type": "Data Product",
       "status": "Prototype",
       "impactAreas": [
-        "Productive Aquaculture"
+        "Poverty reduction, livelihoods & jobs",
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
-        "Aquaculture"
+        "Aquaculture",
+        "Digital & AI"
       ],
       "themeSlugs": [
-        "productive-aquaculture"
+        "poverty-reduction-livelihoods-jobs",
+        "environmental-health-biodiversity"
       ],
-      "countrySlugs": [],
+      "countrySlugs": [
+        "global"
+      ],
       "projectSlugs": [
         "fasa"
       ],
       "audiences": [
         "Researcher / Scientist",
-        "Private Sector",
-        "Extension Officer / NGO"
+        "Private Sector"
       ],
       "readiness": "4 — Validated in controlled field conditions",
       "sdgs": [],
-      "productLead": null,
+      "productLead": "Lorenzo Longobardi",
       "contactEmail": null,
       "url": null,
-      "repoUrl": null,
+      "repoUrl": "https://github.com/WorldFishCenter/FasaEngine",
       "docsUrl": null,
-      "openSource": false,
-      "licence": null,
-      "dataAvailability": "Internal only",
-      "reuse": "Reusable by any feed tool, model or advisory service, not only the FASA app — which is the argument for registering it as a data product in its own right rather than burying it inside an app. Species coverage goes far beyond the three FASA countries.",
-      "limitations": "Not currently published anywhere citable. Provenance of the specifications needs documenting before it could be released.",
+      "openSource": true,
+      "licence": "Apache-2.0 (conversion code); data CC BY-ND 4.0 (IAFFD)",
+      "dataAvailability": "Open / Public",
+      "reuse": "The conversion script and the crosswalk let any feed tool, model or analysis use IAFFD data without repeating the cleaning, and running the script on a new IAFFD export updates the tables.",
+      "limitations": "The data belongs to IAFFD, which publishes it under a CC BY-ND 4.0 licence (attribution, no derivatives). IAFFD's own releases at iaffd.com remain the authoritative source, and the tables here follow them.",
       "hero": null,
       "screenshots": [],
       "logo": null,
       "video": null,
-      "publications": [],
+      "publications": [
+        {
+          "label": "International Aquaculture Feed Formulation Database",
+          "href": "https://www.iaffd.com/"
+        }
+      ],
       "datasetUrl": null
     },
     {
       "slug": "coasts-app",
       "name": "Peskas Coasts portal",
-      "summary": "A regional view of Western Indian Ocean small-scale fisheries, so countries can be seen together rather than one at a time.",
-      "description": "Aggregates fisheries metrics across the Western Indian Ocean using FAO administrative boundaries, alongside fishing effort and fishing grounds derived from GPS tracks.\n\nThe data is committed daily as static JSON, so the site has no backend — a deliberate choice for something that must stay cheap to run.\n\nDistinct from the Coasts shared library, which is what produces this data.",
+      "summary": "A public map that puts small-scale fisheries in Kenya, Zanzibar, Mozambique and Timor-Leste side by side, comparing catch, revenue, prices, fishing effort and fleet size by province and district.",
+      "description": "Peskas Coasts shows the four Peskas countries on one map, so districts can be compared across borders as well as within a country. It maps catch and revenue per fisher and fish prices by province or district and by year, and users can select districts to compare them side by side.\nLayers built from boats with GPS trackers show fishing effort on a grid of hexagons and the outlines of fishing grounds. Frame survey data, last updated in May 2026, gives the number of fishers, women and men, and of boats by gear. A Country Insights page shows trends and compares gears. Money is converted to US dollars so countries can be compared.\nThe data refreshes daily from the shared Peskas Coasts library. Not to be confused with that library, which produces the data.",
       "type": "Dashboard",
       "status": "Available for use",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
         "Fisheries",
@@ -498,13 +336,13 @@
         "Policy"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
         "kenya",
         "zanzibar",
-        "mozambique"
+        "mozambique",
+        "timor-leste"
       ],
       "projectSlugs": [
         "peskas"
@@ -517,15 +355,69 @@
       "readiness": "7 — Proven in several settings",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
+      "contactEmail": "peskas.platform@gmail.com",
       "url": "https://coasts.peskas.org/",
       "repoUrl": "https://github.com/WorldFishCenter/coasts",
-      "docsUrl": null,
+      "docsUrl": "https://coasts.peskas.org/docs",
       "openSource": true,
-      "licence": null,
+      "licence": "CC-BY-NC-4.0",
       "dataAvailability": "Open / Public",
-      "reuse": "The no-backend pattern — a daily job commits JSON which redeploys a static site — is cheap, durable and reusable for any regional dashboard that does not need live queries.",
-      "limitations": "Updates only as often as the daily job runs. Renaming a collection or file prefix upstream breaks it at the next fetch.",
+      "reuse": "The site has no server: a daily job writes the data as files and the site is rebuilt from them. That keeps it cheap to run and easy to copy for any regional dashboard that does not need live queries.",
+      "limitations": "Currency conversion uses fixed exchange rates. Effort layers cover only boats that carry GPS trackers. English only.",
+      "hero": null,
+      "screenshots": [],
+      "logo": {
+        "src": "/assets/portfolio/tools/coasts-app-logo.png",
+        "width": 800,
+        "height": 146
+      },
+      "video": null,
+      "publications": [],
+      "datasetUrl": null
+    },
+    {
+      "slug": "fasa-engine",
+      "name": "FASA feed formulation engine",
+      "summary": "A web service that works out the least-cost fish feed recipe meeting the nutrient needs of Nile tilapia or African catfish from a given set of ingredients and prices, for FishMix and other tools to call.",
+      "description": "Formulating a feed means meeting a fish's needs for protein, energy, amino acids, minerals and vitamins at each growth stage, within limits on how much of each ingredient a feed can contain, at the lowest cost. This engine solves that problem as a linear programme and returns the recipe, its cost and its nutrient composition.\nIts reference data comes from the International Aquaculture Feed Formulation Database (IAFFD): nutrient requirements by species, growth stage and production system, and the composition of nearly 300 feed ingredients. To these it adds FASA's own laboratory analyses of 42 local and novel ingredients from Kenya, Nigeria and Zambia, default ingredient prices for each country, and limits set by FASA's feed scientists on single ingredients, groups of ingredients and nutrient levels, so that recipes are practical to make. Every feed includes a vitamin and mineral premix. When no recipe can meet every requirement, the engine names the constraints that conflict.\nIt can also score a recipe someone already uses, recomputing its composition and checking it against the same limits. IAFFD's published worked formulations serve as its test: the engine must reproduce their nutrient composition. It runs as a web service with token access, and FishMix is its first client.",
+      "type": "API",
+      "status": "Prototype",
+      "impactAreas": [
+        "Poverty reduction, livelihoods & jobs",
+        "Environmental health & biodiversity"
+      ],
+      "thematicAreas": [
+        "Aquaculture",
+        "Digital & AI"
+      ],
+      "themeSlugs": [
+        "poverty-reduction-livelihoods-jobs",
+        "environmental-health-biodiversity"
+      ],
+      "countrySlugs": [
+        "kenya",
+        "nigeria",
+        "zambia"
+      ],
+      "projectSlugs": [
+        "fasa"
+      ],
+      "audiences": [
+        "Researcher / Scientist",
+        "Private Sector"
+      ],
+      "readiness": "3 — Validated in lab",
+      "sdgs": [],
+      "productLead": "Lorenzo Longobardi",
+      "contactEmail": null,
+      "url": null,
+      "repoUrl": "https://github.com/WorldFishCenter/FasaEngine",
+      "docsUrl": "https://github.com/WorldFishCenter/FasaEngine/blob/main/docs/integration.md",
+      "openSource": true,
+      "licence": "Apache-2.0",
+      "dataAvailability": "Restricted — on request",
+      "reuse": "Adding a species or a country means adding its nutrient requirements, its ingredients with their prices, and its inclusion limits; the solver itself does not change. Any app, advisory service or feed mill system can call it, and the integration guide in the repository explains how.",
+      "limitations": "Covers Nile tilapia and African catfish only. Recipes depend on the ingredient prices supplied, and the default prices go out of date. Access needs a token from the team. The IAFFD reference data it uses is published under a licence that allows no derivatives, which governs how it can be redistributed.",
       "hero": null,
       "screenshots": [],
       "logo": null,
@@ -534,23 +426,74 @@
       "datasetUrl": null
     },
     {
+      "slug": "fishcube",
+      "name": "FishCube",
+      "summary": "An explorer for researchers that brings together species traits, distributions, nutrient profiles and production statistics for about 97,700 fish and other aquatic species.",
+      "description": "Information about aquatic species is spread across several large databases, each with its own website and format: FishBase and SeaLifeBase for species traits, AquaMaps for where species live, and FAO FishStat for production. FishCube brings them together.\nUsers filter species by country, FAO fishing area, habitat, trophic level, IUCN conservation status and whether a species is native or introduced, then see the result on a world map, in a taxonomic tree or as a table to download. Each species has a page with its range and nutrient profile, and a production view shows FAO statistics from 1950 to 2023, with trends and unusual years highlighted. The data refreshes every two weeks.\nProjections of how species' habitats may shift with climate change are being added.",
+      "type": "Platform",
+      "status": "Being piloted",
+      "impactAreas": [
+        "Environmental health & biodiversity",
+        "Nutrition, health & food security"
+      ],
+      "thematicAreas": [
+        "Fisheries",
+        "Aquaculture",
+        "Nutrition",
+        "Digital & AI"
+      ],
+      "themeSlugs": [
+        "environmental-health-biodiversity",
+        "nutrition-health-food-security"
+      ],
+      "countrySlugs": [
+        "global"
+      ],
+      "projectSlugs": [],
+      "audiences": [
+        "Researcher / Scientist"
+      ],
+      "readiness": "5 — Piloted in a real setting",
+      "sdgs": [],
+      "productLead": "Lorenzo Longobardi",
+      "contactEmail": null,
+      "url": "https://fishcube.worldfish.digital",
+      "repoUrl": null,
+      "docsUrl": null,
+      "openSource": false,
+      "licence": null,
+      "dataAvailability": "Open / Public",
+      "reuse": "The pipeline that combines the sources can be pointed at any list of species or countries, and the explorer suits any team that needs to shortlist species for a place, for aquaculture, nutrition or conservation work.",
+      "limitations": "Needs a free account. All of its data comes from other organisations under non-commercial licences, so its outputs cannot be used commercially. It inherits the gaps of the source databases.",
+      "hero": null,
+      "screenshots": [],
+      "logo": {
+        "src": "/assets/portfolio/tools/fishcube-logo.png",
+        "width": 800,
+        "height": 800
+      },
+      "video": null,
+      "publications": [],
+      "datasetUrl": null
+    },
+    {
       "slug": "taseguru",
       "name": "Taseguru",
-      "summary": "A safety-at-sea app for fishers in Timor-Leste that provides 3-day weather forecasts, video tutorials, incident reporting, and government fisheries bulletins and announcements",
-      "description": "Taseguru is a mobile app for fishers in Timor-Leste managed by the government . It provides functions for safety at sea, such as 3-day weather forecasts and video tutorials of best practise and what to do in case of various incidents at sea. It provides a bulletin board for notifications of new rules and news from the fisheries sector. And it provides a communication mechanism for connecting fishers and communities with government extension services and support. ",
+      "summary": "A free phone app that helps fishers in Timor-Leste stay safe at sea, with weather forecasts, video guidance, incident and illegal-fishing reports, and fisheries announcements from the government.",
+      "description": "Taseguru gives fishers in Timor-Leste three-day weather forecasts and short videos on safe practice at sea and on what to do in an emergency. Fishers can report incidents and illegal fishing and ask for help through the app, and a bulletin board carries new rules and news from the fisheries sector.\nThe app is run by the government and is meant to connect fishing communities with government extension and support services. It was designed for Timor-Leste through consultation and testing with WorldFish and Timorese fishers, and is available for Android on Google Play and for iPhone on the App Store.",
       "type": "Application",
       "status": "Being piloted",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Resilient Livelihoods"
+        "Climate adaptation & mitigation",
+        "Poverty reduction, livelihoods & jobs"
       ],
       "thematicAreas": [
         "Fisheries",
         "Digital & AI"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "resilient-livelihoods"
+        "climate-adaptation-mitigation",
+        "poverty-reduction-livelihoods-jobs"
       ],
       "countrySlugs": [
         "timor-leste"
@@ -559,6 +502,7 @@
         "ikanadapt"
       ],
       "audiences": [
+        "Fisher",
         "Government Fisheries Officer"
       ],
       "readiness": "5 — Piloted in a real setting",
@@ -573,8 +517,8 @@
       "openSource": false,
       "licence": null,
       "dataAvailability": null,
-      "reuse": "This app was built specifically for Timor-Leste by an app developer through extensive consultation and testing with WorldFish and Timor fishers. The app could be used as a foundation for similar applications in other countries. ",
-      "limitations": "The limitation of the potential impact of this app is on the government side in finding a team that will be accountable for it and proactive in updating information and responding to queries. ",
+      "reuse": "Its parts (forecasts, guidance videos, incident reporting and an official noticeboard) could be the basis of similar apps in other countries, with local content and languages and a government team to run it.",
+      "limitations": "Its value depends on the government side having a team that keeps information current and answers reports. The code is not public.",
       "hero": null,
       "screenshots": [
         {
@@ -590,46 +534,49 @@
       "datasetUrl": null
     },
     {
-      "slug": "timor-data-pipeline",
-      "name": "Peskas Timor-Leste data pipeline",
-      "summary": "Turns Timor-Leste's landing surveys and boat GPS tracks into the validated catch and effort data behind the country's national fisheries statistics.",
-      "description": "The original Peskas pipeline, and the one the rest of the platform grew out of. Ingests KoboToolbox landing surveys and Pelagic Data Systems GPS tracks, publishes public data and deposits datasets to Dataverse.\n\nIt predates the shared Coasts library, so it carries more of its own machinery than the later country pipelines do.",
-      "type": "Data Pipeline",
-      "status": "Available for use",
+      "slug": "fasa-ingredient-dataset",
+      "name": "FASA local feed ingredient dataset",
+      "summary": "Laboratory analyses of 42 local and novel feed ingredients from Kenya, Nigeria and Zambia, with market prices and practical inclusion limits, prepared for least-cost fish feed formulation.",
+      "description": "Reference databases such as IAFFD describe ingredients common in the international feed trade, but not many of the by-products, insects and local crops that smallholder farmers and small mills in sub-Saharan Africa can actually buy. FASA partners collected and analysed 42 of them, 16 each from Kenya and Nigeria and 10 from Zambia: small fish such as omena and kapenta, insects such as black soldier fly larvae, crickets and caterpillars, and by-products such as brewery waste, shea nut waste and yam peel.\nEach ingredient is described by 72 nutritional values in the same format as IAFFD's ingredient database, so the two can be used side by side. Values come from the FASA laboratory results. Where the laboratory did not measure something, such as phosphorus, toxins, trace minerals or vitamins, the value is taken from the closest IAFFD ingredient, and amino acid profiles and digestible energy are derived from it in ways the FASA team agreed.\nThe dataset also holds default market prices in local currency for 134 ingredients across the three countries, each marked as confirmed or still to check, and the practical limits set by FASA's feed scientists: how much of each ingredient or group of ingredients a feed can contain, bounds on nutrient levels, and the composition of the vitamin and mineral premix. The FASA feed formulation engine reads all of it alongside the IAFFD data.",
+      "type": "Data Product",
+      "status": "Prototype",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Poverty reduction, livelihoods & jobs",
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
-        "Fisheries",
-        "Digital & AI"
+        "Aquaculture",
+        "Nutrition"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "poverty-reduction-livelihoods-jobs",
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
-        "timor-leste"
+        "kenya",
+        "nigeria",
+        "zambia"
       ],
       "projectSlugs": [
-        "peskas"
+        "fasa"
       ],
       "audiences": [
-        "Government Fisheries Officer",
-        "Researcher / Scientist"
+        "Researcher / Scientist",
+        "Private Sector",
+        "Extension Officer / NGO"
       ],
-      "readiness": "9 — Widely used and sustained",
+      "readiness": "4 — Validated in controlled field conditions",
       "sdgs": [],
-      "productLead": null,
-      "contactEmail": null,
+      "productLead": "Matthew Owen",
+      "contactEmail": "m.owen@cgiar.org",
       "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.timor.data.pipeline",
+      "repoUrl": "https://github.com/WorldFishCenter/FasaEngine",
       "docsUrl": null,
-      "openSource": true,
+      "openSource": false,
       "licence": null,
       "dataAvailability": "Open / Public",
-      "reuse": "The longest-running proof that the approach works. Its survey-to-statistics logic was the template for every later country pipeline, though new countries should start from the Coasts library rather than fork this.",
-      "limitations": "Predates the shared Coasts library and keeps some of its own storage code, so it diverges from the newer pipelines.",
+      "reuse": "Anyone formulating feeds in these three countries, or studying alternative feed ingredients, can use the composition values directly, and any tool that reads IAFFD's ingredient format can read these too. Adding a country means analysing its local ingredients and adding them in the same format.",
+      "limitations": "Covers 42 ingredients in three countries. Some values are borrowed from similar IAFFD ingredients rather than measured, and the laboratory amino acid values were set aside in favour of IAFFD profiles. 57 of the 134 default prices are still marked to check, and prices date quickly.",
       "hero": null,
       "screenshots": [],
       "logo": null,
@@ -640,20 +587,21 @@
     {
       "slug": "fishmix",
       "name": "FishMix",
-      "summary": "An app that calculated the lowest cost viable fish feed based on available local ingredients",
-      "description": "A formulation engine that combines fish feed ingredients and nutritional information from IAFFD and WorldFish data to calculate recipes for fish feed based on locally available ingredients. Countries currently available are Kenya, Nigeria and Zambia. ",
+      "summary": "A web app that helps fish farmers and small feed producers in Kenya, Nigeria and Zambia make the cheapest feed that meets their fish's needs from the ingredients they can get locally.",
+      "description": "Feed is the largest cost in smallholder fish farming, and working out a good recipe from local ingredients normally takes a feed nutritionist and specialist software. FishMix puts that calculation in front of farmers, feed producers and extension staff.\nIts feed optimiser takes the user through five steps: who they are, where they farm, which fish they are feeding (Nile tilapia or African catfish) at which growth stage and in which production system, which ingredients they can get and at what price, and a final review. Each country's market prices are filled in by default, and users can enter their own price for any ingredient or mark it unavailable. Settings such as the premix rate and the maximum share of fishmeal or binder can be adjusted, and signed-in users can keep their formulations.\nThe recipe itself is worked out by the FASA feed formulation engine, a separate web service built by WorldFish. FishMix is the interface on top of it, built by the developer Mountain Dev for the FASA project.",
       "type": "Application",
       "status": "Prototype",
       "impactAreas": [
-        "Productive Aquaculture",
-        "Resilient Livelihoods"
+        "Poverty reduction, livelihoods & jobs",
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
-        "Aquaculture"
+        "Aquaculture",
+        "Digital & AI"
       ],
       "themeSlugs": [
-        "productive-aquaculture",
-        "resilient-livelihoods"
+        "poverty-reduction-livelihoods-jobs",
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
         "kenya",
@@ -676,13 +624,13 @@
       "productLead": "Matthew Owen",
       "contactEmail": "m.owen@cgiar.org",
       "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/FasaEngine",
+      "repoUrl": null,
       "docsUrl": null,
       "openSource": false,
       "licence": null,
-      "dataAvailability": null,
-      "reuse": "New aquaculture species and countries could use this app as a foundation on which to build contextualised feed formulation tools. To do so, the list of ingredients and their nutritional composition properties and related constraints would need to be added to the calculator. ",
-      "limitations": "The feed formulation will only ever be as good as the data it draws upon, and given the complexity of interactions between feeds it does not replace the local experience and expertise of a feed technician.",
+      "dataAvailability": "Restricted — on request",
+      "reuse": "The guided flow, which collects the farm, the fish and the ingredients actually available before showing a result, suits any advisory tool that turns a technical calculation into a decision a farmer can act on.",
+      "limitations": "Still in development and not yet in use with farmers. Covers Nile tilapia and African catfish in Kenya, Nigeria and Zambia only. A recipe is only as good as the prices entered, and local prices change quickly. It does not replace a feed technician's judgement about what can actually be milled and stored.",
       "hero": {
         "src": "/assets/portfolio/tools/fishmix-hero.jpg",
         "width": 2048,
@@ -709,41 +657,88 @@
       "datasetUrl": null
     },
     {
-      "slug": "pondcube",
-      "name": "PondCube",
-      "summary": "Turns handwritten pond log books into tidy, documented datasets — so what farms and hatcheries already record every day becomes something you can actually analyse.",
-      "description": "Aquaculture facilities record water quality by hand: dissolved oxygen, temperature, pH, ammonia, nitrate and nitrite, morning and afternoon, tank by tank. It ends up in paper books or ad-hoc spreadsheets that cannot be queried, compared between sites, or used to train anything.\n\nPondCube defines a harmonised way to hold that data and provides a reproducible conversion from the source workbooks. It outputs a tidy long table (one row per measurement), a wide table for dashboards and human review, a tank reference list, and — importantly — a data-quality log of every problem found on the way in.\n\nThe quality log is the part that matters. Converting the July 2025 source found pivot sheets with corrupted headers and blank readings coerced to zero, which would have meant publishing a dissolved oxygen of 0 mg/L in a tank with live fish. The conversion excludes derived sheets and records why.",
-      "type": "Data Pipeline",
-      "status": "Prototype",
+      "slug": "ssf-fishing-activity-classifier",
+      "name": "SSF fishing-activity classifier",
+      "summary": "A model that labels each point of a small-scale fishing boat's GPS track as fishing or travelling, so fishing effort and fishing grounds can be mapped.",
+      "description": "A GPS tracker on a small boat records where it goes but not when it is fishing, so effort maps built from every point overstate fishing near ports and along travel routes. This model reads each track's speed and turning, and how its points cluster over several time windows, and labels every point as fishing or not fishing. It needs no labelled training data.\nIt also removes points on land and close to shore, using a coastline for the Western Indian Ocean, and adds up fishing time on a grid of hexagons. It is a Python package with an R interface and a command-line tool, part of WorldFish's SSF AI Toolkit.\nThe Peskas Coasts library runs it every two days on boat tracks from Kenya, Zanzibar and Mozambique, and the fishing-effort layers on the Peskas Coasts portal and the country dashboards are built from its output. The toolkit also contains early outlines for predicting gear and vessel type, which are not yet usable.",
+      "type": "Model",
+      "status": "Being piloted",
       "impactAreas": [
-        "Productive Aquaculture"
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
-        "Aquaculture",
+        "Fisheries",
         "Digital & AI"
       ],
       "themeSlugs": [
-        "productive-aquaculture"
+        "environmental-health-biodiversity"
       ],
-      "countrySlugs": [],
+      "countrySlugs": [
+        "kenya",
+        "zanzibar",
+        "mozambique"
+      ],
       "projectSlugs": [],
       "audiences": [
-        "Researcher / Scientist",
-        "Aquaculture Farmer",
-        "Extension Officer / NGO"
+        "Researcher / Scientist"
       ],
-      "readiness": "3 — Validated in lab",
+      "readiness": "6 — Demonstrated at scale in one setting",
+      "sdgs": [],
+      "productLead": null,
+      "contactEmail": "peskas.platform@gmail.com",
+      "url": null,
+      "repoUrl": "https://github.com/WorldFishCenter/ssf-ai-toolkit",
+      "docsUrl": null,
+      "openSource": false,
+      "licence": null,
+      "dataAvailability": "Not applicable",
+      "reuse": "It works on any vessel track with positions and times, from any tracker. Using it outside the Western Indian Ocean needs a coastline file for the new region.",
+      "limitations": "No published accuracy figures for the current version yet. The coastline covers the Western Indian Ocean only. Gear and vessel prediction are placeholders. There is no packaged release yet.",
+      "hero": null,
+      "screenshots": [],
+      "logo": null,
+      "video": null,
+      "publications": [],
+      "datasetUrl": null
+    },
+    {
+      "slug": "pondcube-collect",
+      "name": "PondCube",
+      "summary": "A phone app that staff at WorldFish fish-breeding stations use to record water quality, feeding, mortality and fish sampling at the pond side, in place of paper pond books.",
+      "description": "WorldFish's breeding programmes for GIFT tilapia and carp keep daily records for every pond and tank: dissolved oxygen and temperature, the feed given, fish that died and why, and the weights and lengths of sampled fish. Most of this has been written in paper pond books or spreadsheets, which are hard to check, to combine across stations, or to analyse.\nPondCube replaces the book with an app that installs on a phone and works offline, sending records when a connection returns. Values outside sensible ranges are caught on the phone and checked again on the server. Staff sign in with their work email, and each station's ponds, feeds, species and operators are kept in one shared list. Records can be downloaded as a monthly Excel file or linked live into Excel or Google Sheets, and older spreadsheet records have been imported, so a station's history sits in one place.\nIts field names follow WorldFish's Genetic Improvement Program data standard, so records from different stations line up. It is being tested at the Penang breeding station in Malaysia, with a version for the carp programme at Talbaria in Bangladesh in development and Zambia and Egypt planned.",
+      "type": "Application",
+      "status": "Prototype",
+      "impactAreas": [
+        "Poverty reduction, livelihoods & jobs"
+      ],
+      "thematicAreas": [
+        "Aquaculture",
+        "Biosciences & Genetics",
+        "Digital & AI"
+      ],
+      "themeSlugs": [
+        "poverty-reduction-livelihoods-jobs"
+      ],
+      "countrySlugs": [
+        "malaysia",
+        "bangladesh"
+      ],
+      "projectSlugs": [],
+      "audiences": [
+        "Researcher / Scientist"
+      ],
+      "readiness": "4 — Validated in controlled field conditions",
       "sdgs": [],
       "productLead": "Lorenzo Longobardi",
       "contactEmail": null,
       "url": null,
-      "repoUrl": null,
+      "repoUrl": "https://github.com/WorldFishCenter/PondCube",
       "docsUrl": null,
-      "openSource": false,
-      "licence": null,
-      "dataAvailability": null,
-      "reuse": "The schema and the conversion approach transfer to any facility keeping the same kind of log — which is most of them. Re-running next month's workbook is one script. The pattern of emitting a data-quality log alongside the clean data is worth copying well beyond aquaculture: it makes the cleaning decisions auditable instead of invisible.",
-      "limitations": "Currently proven against a single month of a single facility's workbook. Units were not stated in the source and are applied by aquaculture convention, so they need confirming per site. Covers water quality only — not stocking, feeding, harvest or mortality, which the fuller pond-book concept includes.",
+      "openSource": true,
+      "licence": "CC-BY-NC-4.0",
+      "dataAvailability": "Internal only",
+      "reuse": "A new station mostly needs its own lists of ponds, species, feeds and staff; new kinds of record need development. Any hatchery or farm that keeps a pond book could adopt it the same way. Keeping record names on the breeding programme's data standard is what lets data from several stations be analysed together.",
+      "limitations": "In testing and not yet in daily use. English only. Does not yet record stocking, harvest, transfers of fish or water, or water clarity. Each station's data is private to WorldFish.",
       "hero": null,
       "screenshots": [],
       "logo": null,
@@ -753,22 +748,23 @@
     },
     {
       "slug": "peskas-api",
-      "name": "Peskas Fishery Data API",
-      "summary": "A public API that serves validated and raw fishing trip data, so other tools and researchers can query Peskas data without touching the pipelines.",
-      "description": "Serves the `trips-*` parquet files from Google Cloud Storage over HTTP. The landings schema — column names and order — is agreed across all four country pipelines and declared here, so the API is the contract that keeps them interoperable.\n\nIt is what lets a question be asked once across several countries rather than once per country.",
+      "name": "Peskas Data API",
+      "summary": "A web API that lets researchers and partner systems download Peskas landings and monthly district estimates for Timor-Leste, Kenya, Zanzibar and Mozambique, with a key issued on request.",
+      "description": "The API serves the same checked data the Peskas dashboards are built from, so it can be used without access to the pipelines. It has two datasets: individual landings, one row per catch on a recorded trip, either raw or validated; and monthly estimates for each district, with both the GPS tracker and FAO ARTFISH figures.\nQueries can be filtered by country, date range, administrative area, species and survey, and results come back as CSV or JSON. Column definitions are the same for all four countries, so one query can cover several. The documentation and field descriptions are public at api.peskas.org/docs. Downloading data needs an API key, which the Peskas team issues by email.\nThe Peskas Management Platform uses it for its data downloads and Excel reports, and Timor-Leste's monthly open dataset on Harvard Dataverse takes its field descriptions from it.",
       "type": "API",
-      "status": "Being piloted",
+      "status": "Available for use",
       "impactAreas": [
-        "Sustainable Fisheries"
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
         "Fisheries",
         "Digital & AI"
       ],
       "themeSlugs": [
-        "sustainable-fisheries"
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
+        "timor-leste",
         "kenya",
         "zanzibar",
         "mozambique"
@@ -780,41 +776,48 @@
         "Researcher / Scientist",
         "Private Sector"
       ],
-      "readiness": "6 — Demonstrated at scale in one setting",
+      "readiness": "7 — Proven in several settings",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
-      "url": null,
+      "contactEmail": "peskas.platform@gmail.com",
+      "url": "https://api.peskas.org/docs",
       "repoUrl": "https://github.com/WorldFishCenter/peskas-api",
-      "docsUrl": null,
+      "docsUrl": "https://github.com/WorldFishCenter/peskas-api/blob/main/FIELDS.md",
       "openSource": true,
-      "licence": null,
+      "licence": "CC-BY-NC-4.0",
       "dataAvailability": "Restricted — on request",
-      "reuse": "Python FastAPI + DuckDB over parquet on object storage, deployed on Cloud Run. The pattern — serve versioned parquet as a queryable API — transfers to any dataset held the same way, fisheries or not.",
-      "limitations": "Access is not fully open: data sharing is governed by agreements with the national institutions that own the surveys.",
+      "reuse": "Any dataset kept as versioned files in cloud storage can be served the same way: the API finds the newest file and queries it directly, with no database to run. The shared column definitions are a ready template for anyone harmonising landings data across countries.",
+      "limitations": "Data needs a key, issued on request. Requests without a row limit are capped at 100,000 rows. Prices are in each country's own currency. In Kenya the two survey programmes are served separately and are not directly comparable; in Zanzibar and Mozambique only the ZAFIRI and DINAPA surveys are served. Data refreshes every two to four days.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/peskas-api-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
       "publications": [],
       "datasetUrl": null
     },
     {
       "slug": "coasts-data-pipeline",
-      "name": "Peskas Coasts (shared library)",
-      "summary": "The shared R library every Peskas country pipeline is built on — storage, survey ingestion, GPS processing and portal exports in one place.",
-      "description": "Package name `coasts`, repo `peskas.coasts`. It holds the helpers for Google Cloud Storage, MongoDB, KoboToolbox and Airtable, ingests Pelagic Data Systems GPS tracks, produces the Western Indian Ocean regional portal data, and feeds the Tracks app.\n\nThis is the single clearest example of reuse in the portfolio: a fix made here reaches Kenya, Zanzibar and Mozambique at once. Country pipelines install it from GitHub and declare a version floor, so a breaking change ships as a coasts release first and each pipeline then bumps to it.\n\nNot to be confused with the Coasts portal, which is the website this library produces data for.",
-      "type": "Module",
+      "name": "Peskas Coasts",
+      "summary": "The shared code library behind all four Peskas country pipelines, handling survey and GPS data, fleet-wide catch estimates and the data that feeds the Peskas dashboards.",
+      "description": "Each Peskas country has its own data pipeline, because each runs its own surveys with its own partners. Much of what those pipelines do is the same: reading survey and GPS data, storing versioned files, estimating catch and revenue for the whole fleet, and preparing data for the dashboards. Peskas Coasts holds that shared work in one R package. The pipelines for Timor-Leste, Kenya, Zanzibar and Mozambique all call it, so an improvement made once reaches all four.\nIt also runs daily jobs for the platform as a whole. It downloads boat tracks from Pelagic Data Systems GPS trackers and uses the SSF fishing-activity classifier to separate time spent fishing from time spent travelling. From those tracks it maps fishing effort and fishing grounds. It adds species traits from FishBase and SeaLifeBase, and since November 2026 it runs length-based stock assessments for the most valuable species in each country. It also prepares the data behind the regional Peskas Coasts portal and the Peskas Tracks app.\nCatch and revenue for the whole fleet are estimated by two methods side by side: one based on trips recorded by GPS trackers, and FAO's ARTFISH method, which uses the days fishers report fishing.\nNot to be confused with the Peskas Coasts portal (coasts.peskas.org), the public map this library produces data for.",
+      "type": "Data Pipeline",
       "status": "Available for use",
-      "impactAreas": [],
+      "impactAreas": [
+        "Environmental health & biodiversity"
+      ],
       "thematicAreas": [
         "Fisheries",
         "Digital & AI"
       ],
       "themeSlugs": [
-        "shared-infrastructure"
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
+        "timor-leste",
         "kenya",
         "zanzibar",
         "mozambique"
@@ -828,83 +831,35 @@
       "readiness": "8 — Fully proven and available",
       "sdgs": [],
       "productLead": "Lorenzo Longobardi",
-      "contactEmail": null,
+      "contactEmail": "peskas.platform@gmail.com",
       "url": null,
       "repoUrl": "https://github.com/WorldFishCenter/peskas.coasts",
       "docsUrl": null,
       "openSource": true,
-      "licence": null,
-      "dataAvailability": "Restricted — on request",
-      "reuse": "This is the reusable core. A new country does not need a new pipeline from scratch — it needs a thin country package that calls this library with its own survey forms, GCS bucket and Mongo collections. Any aquatic monitoring programme with survey + GPS inputs could reuse the storage, versioning and export layers without the fisheries-specific parts.",
-      "limitations": "R only. Assumes the Peskas storage conventions (versioned filenames, GCS buckets, Mongo collections), so adopting it outside Peskas means adopting those too.",
+      "licence": "GPL-3.0",
+      "dataAvailability": "Not applicable",
+      "reuse": "A new country joins Peskas by writing a pipeline that reads its own survey forms and calls this library for everything after that: storage, GPS processing, estimation and the dashboard data. Outside Peskas, the GPS effort mapping, the two estimation methods and the stock assessment can serve any programme with landing surveys or vessel tracks, provided it adopts the library's conventions for file names and cloud storage.",
+      "limitations": "Written in R, and classifying tracks also needs Python. It assumes Peskas's storage conventions (versioned file names, Google Cloud Storage, MongoDB), so using it elsewhere means adopting those too. Money is converted to US dollars at fixed exchange rates set in the code. Catch-per-hour maps cover only trips that have both a GPS track and a landing survey. The stock assessments are new, nothing uses their results yet, and they can misjudge wide-ranging species such as tuna.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
-      "video": null,
-      "publications": [],
-      "datasetUrl": null
-    },
-    {
-      "slug": "zanzibar-data-pipeline",
-      "name": "Peskas Zanzibar data pipeline",
-      "summary": "Processes Zanzibar's landing and gleaning surveys into validated fisheries data for the Department of Fisheries Development.",
-      "description": "Handles the WCS, WorldFish, Blue Alliance and gleaning survey chains. Notably includes gleaning — the shore-based collection, largely done by women, that most fisheries statistics miss entirely.\n\nBuilt on the shared Coasts library.",
-      "type": "Data Pipeline",
-      "status": "Available for use",
-      "impactAreas": [
-        "Sustainable Fisheries",
-        "Nutrition Security",
-        "Better Governance"
-      ],
-      "thematicAreas": [
-        "Fisheries",
-        "Digital & AI",
-        "Gender & Social Inclusion"
-      ],
-      "themeSlugs": [
-        "sustainable-fisheries",
-        "nutrition-security",
-        "better-governance"
-      ],
-      "countrySlugs": [
-        "zanzibar"
-      ],
-      "projectSlugs": [
-        "peskas"
-      ],
-      "audiences": [
-        "Government Fisheries Officer",
-        "Researcher / Scientist"
-      ],
-      "readiness": "8 — Fully proven and available",
-      "sdgs": [],
-      "productLead": null,
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.zanzibar.data.pipeline",
-      "docsUrl": null,
-      "openSource": true,
-      "licence": null,
-      "dataAvailability": "Restricted — on request",
-      "reuse": "The gleaning survey handling is the piece most worth reusing elsewhere — very few monitoring systems capture it at all, and it is where the nutrition link lives.",
-      "limitations": "Specific to the Zanzibar survey chains.",
-      "hero": null,
-      "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/coasts-data-pipeline-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
       "publications": [],
       "datasetUrl": null
     },
     {
       "slug": "peskas-dashboard",
-      "name": "Peskas country dashboard",
-      "summary": "The national fisheries dashboard — one codebase, deployed separately for Zanzibar, Kenya and Mozambique with each country's own data.",
-      "description": "Shows catch, effort, revenue, species and gear summaries by district and month, including both estimation methods side by side: the GPS tracker method and FAO's ARTFISH method.\n\nThis is one repository, not three. Each country gets its own deployment driven by a country code, which is precisely the reuse argument the portfolio rests on — a new country is a configuration, not a rebuild.",
+      "name": "Peskas country dashboards",
+      "summary": "Public dashboards of small-scale fisheries catch, revenue, species and fishing effort for Zanzibar, Kenya and Mozambique, in English, Swahili and Portuguese.",
+      "description": "Each dashboard shows a country's landings month by month and district by district: total catch and revenue, catch per trip, the species and sizes landed, the gear used, and where boats with GPS trackers fish. A page on vulnerable species follows sharks and rays against their IUCN and CITES status, and size charts compare the lengths of fish landed with the size at which each species matures.\nCatch and revenue for the whole fleet are shown by two estimation methods side by side, one based on GPS-tracked trips and FAO's ARTFISH method, and a Data and methods page explains both. The data behind any chart can be downloaded, and no account is needed.\nThe three dashboards are one application deployed three times, each with its own country's data, languages and national partner: ZAFIRI in Zanzibar (zanzibar.peskas.org), the Kenya Fisheries Service in Kenya (kenya.peskas.org) and DINAPA in Mozambique (mozambique.peskas.org). New data arrives every two days for Kenya and Mozambique and every four days for Zanzibar. Timor-Leste has its own portal, Peskas Timor-Leste.",
       "type": "Dashboard",
       "status": "Available for use",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
         "Fisheries",
@@ -912,8 +867,7 @@
         "Policy"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
         "zanzibar",
@@ -931,18 +885,22 @@
       "readiness": "8 — Fully proven and available",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
-      "url": null,
-      "repoUrl": "https://github.com/WorldFishCenter/peskas.dashboard",
-      "docsUrl": null,
+      "contactEmail": "peskas.platform@gmail.com",
+      "url": "https://zanzibar.peskas.org/",
+      "repoUrl": "https://github.com/WorldFishCenter/peskas.dashboard.app",
+      "docsUrl": "https://zanzibar.peskas.org/en/about",
       "openSource": true,
-      "licence": null,
-      "dataAvailability": "Restricted — on request",
-      "reuse": "The strongest single example of build-once-reuse in the portfolio. Adding a country means a new deployment and a country code, not a new dashboard. Any multi-country monitoring programme with a shared data schema could adopt the same pattern.",
-      "limitations": "Depends on the shared portal collection schema — renaming a column upstream is a dashboard change too. Timor-Leste is NOT on this dashboard; it has its own portal.",
+      "licence": "CC-BY-NC-4.0",
+      "dataAvailability": "Open / Public",
+      "reuse": "Adding a country means a new deployment with that country's settings rather than a new dashboard, provided its pipeline produces the shared Peskas dashboard data. The vulnerable-species and size-at-maturity views can be lifted for any landings dataset that records species and lengths.",
+      "limitations": "Shows only the survey programmes each country publishes. Estimates for districts with few surveyed trips are less reliable. Timor-Leste is not included.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/peskas-dashboard-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
       "publications": [],
       "datasetUrl": null
@@ -950,13 +908,13 @@
     {
       "slug": "wcs-wf-app",
       "name": "Peskas Kenya BMU dashboard",
-      "summary": "A dashboard for Kenya's Beach Management Units, with role-based access so WCS and WorldFish staff see what is theirs to see.",
-      "description": "Separate from the multi-country dashboard, serving the Beach Management Unit co-management structure specifically. Reads the Kenya pipeline's own database rather than the shared portal collections.",
+      "summary": "A login-only dashboard that gives fishers and Beach Management Unit leaders at 35 Kenyan landing sites their own catch, revenue and profit figures, built for a WCS and WorldFish study.",
+      "description": "Beach Management Units (BMUs) are the community bodies that co-manage Kenya's coastal fisheries. This dashboard was built for a two-year study by the Wildlife Conservation Society (WCS) and WorldFish at 35 landing sites in Kilifi, Kwale, Lamu, Mombasa and Tana River counties, which tests whether giving fishers and their BMUs their own data changes how they fish and manage.\nIndividual fishers see their own catch rate, revenue, costs and profit. BMU leaders see monthly effort, catch per unit of effort, revenue and profit for their unit against recommended levels, how each gear performs and what is being caught, and, where their account allows, how their BMU compares with others. Accounts are created by the study team, and each one sees only what its role allows.\nThe figures come from the WCS landing surveys, processed every two days by the Peskas Kenya data pipeline. It is available in English and Swahili.",
       "type": "Dashboard",
-      "status": "Available for use",
+      "status": "Being piloted",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Poverty reduction, livelihoods & jobs",
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
         "Fisheries",
@@ -964,8 +922,8 @@
         "Policy"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "poverty-reduction-livelihoods-jobs",
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
         "kenya"
@@ -974,24 +932,28 @@
         "peskas"
       ],
       "audiences": [
-        "Government Fisheries Officer",
-        "Extension Officer / NGO"
+        "Fisher",
+        "Researcher / Scientist"
       ],
-      "readiness": "7 — Proven in several settings",
+      "readiness": "6 — Demonstrated at scale in one setting",
       "sdgs": [],
       "productLead": null,
-      "contactEmail": null,
-      "url": null,
+      "contactEmail": "peskas.platform@gmail.com",
+      "url": "https://digitalfisheries.kenya.peskas.org",
       "repoUrl": "https://github.com/WorldFishCenter/peskas.kenya.bmu.dashboard",
       "docsUrl": null,
       "openSource": true,
-      "licence": null,
+      "licence": "CC-BY-NC-4.0",
       "dataAvailability": "Restricted — on request",
-      "reuse": "The role-based access model is the reusable part — any co-management arrangement where a partner organisation and a research centre need different views of the same data faces the same problem.",
-      "limitations": "Kenya-specific; reads the Kenya pipeline's own collections rather than the shared portal schema.",
+      "reuse": "The role-based design, with one view for an individual fisher, one for a management unit and one for the programme, fits any co-management arrangement where fishers, community bodies and researchers need different views of the same data.",
+      "limitations": "Login only. Built for one study in one country, on WCS survey data only.",
       "hero": null,
       "screenshots": [],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/tools/wcs-wf-app-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "video": null,
       "publications": [],
       "datasetUrl": null

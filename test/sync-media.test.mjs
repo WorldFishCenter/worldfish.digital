@@ -50,6 +50,8 @@ test('a logo keeps its transparency; an SVG is rasterised, never served as SVG',
     const raster = await localise({ url: dataUrl(svg, 'image/svg+xml'), filename: 'mark.svg' }, 'logo', out, 'tools', 'y-logo', []);
     assert.equal(raster.src, '/assets/portfolio/tools/y-logo.png');
     assert.ok(!readFileSync(join(out, 'tools', 'y-logo.png')).includes('<script'));
+    // Vector art is drawn at full logo width, not at its nominal 200px, so it stays sharp.
+    assert.equal(raster.width, 800);
 });
 
 test('a file that is not an image is skipped and reported, not published', async () => {

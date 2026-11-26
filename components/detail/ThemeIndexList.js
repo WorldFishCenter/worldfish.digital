@@ -38,11 +38,17 @@ export default function ThemeIndexList({ themes, showStats = false }) {
                     ? theme.tagline
                     : empty
                       ? 'Nothing tagged to this area yet'
-                      : [
-                            count(theme.projectSlugs.length, 'initiative'),
-                            itemCount(theme.productSlugs.length),
-                            count(theme.countrySlugs.length, 'country', 'countries'),
-                        ].join(' · ');
+                      : // A zero prints nothing: "0 initiatives" is not information, and an
+                        // area can legitimately hold products that no initiative claims.
+                        [
+                            theme.projectSlugs.length &&
+                                count(theme.projectSlugs.length, 'initiative'),
+                            theme.productSlugs.length && itemCount(theme.productSlugs.length),
+                            theme.countrySlugs.length &&
+                                count(theme.countrySlugs.length, 'country', 'countries'),
+                        ]
+                            .filter(Boolean)
+                            .join(' · ');
 
                 return (
                     <li key={theme.slug} className="wfIndexRow">

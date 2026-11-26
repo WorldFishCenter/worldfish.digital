@@ -118,13 +118,14 @@ export default function CountriesGlobe({ markers }) {
                 halo.addColorStop(0.55, `rgba(${ACCENT_RGB}, 0.08)`);
                 halo.addColorStop(1, `rgba(${ACCENT_RGB}, 0)`);
                 const ocean = ctx.createRadialGradient(ox, oy, radius * 0.1, c, c, radius * 1.05);
-                ocean.addColorStop(0, '#123048');
-                ocean.addColorStop(0.45, '#08182a');
-                ocean.addColorStop(1, '#01060d');
+                ocean.addColorStop(0, '#20536f');
+                ocean.addColorStop(0.45, '#15394f');
+                ocean.addColorStop(1, '#0c2334');
                 const shade = ctx.createRadialGradient(ox, oy, radius * 0.1, c, c, radius);
-                shade.addColorStop(0, 'rgba(255, 255, 255, 0.10)');
+                shade.addColorStop(0, 'rgba(255, 255, 255, 0.12)');
                 shade.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
-                shade.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
+                // A heavy limb vignette is what made the sphere dissolve into the page.
+                shade.addColorStop(1, 'rgba(0, 0, 0, 0.30)');
                 grads = gradientsRef.current = { size, halo, ocean, shade };
             }
 
@@ -162,16 +163,16 @@ export default function CountriesGlobe({ markers }) {
             // 3. graticule
             ctx.beginPath();
             path(world.graticule);
-            ctx.strokeStyle = 'rgba(130, 160, 180, 0.10)';
+            ctx.strokeStyle = 'rgba(150, 180, 200, 0.18)';
             ctx.lineWidth = 0.6;
             ctx.stroke();
 
             // 4. land
             ctx.beginPath();
             path(world.land);
-            ctx.fillStyle = '#22384c';
+            ctx.fillStyle = '#4a7f9b';
             ctx.fill();
-            ctx.strokeStyle = `rgba(${ACCENT_RGB}, 0.20)`;
+            ctx.strokeStyle = `rgba(${ACCENT_RGB}, 0.40)`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
 
@@ -183,7 +184,7 @@ export default function CountriesGlobe({ markers }) {
             // sphere rim
             ctx.beginPath();
             ctx.arc(c, c, radius, 0, 2 * Math.PI);
-            ctx.strokeStyle = `rgba(${ACCENT_RGB}, 0.35)`;
+            ctx.strokeStyle = `rgba(${ACCENT_RGB}, 0.55)`;
             ctx.lineWidth = 1;
             ctx.stroke();
 

@@ -89,7 +89,7 @@ export default function ProductsCatalogClient({ products, themes, initiatives = 
                     </div>
                 </div>
             </section>
-            <section className="section-box wfSectionDark wfPadSectionMd">
+            <section className="section-box wfSectionPaper wfPadSectionMd">
                 <div className="container">
                     {products.length === 0 ? (
                         <p className="wfMutedLg">

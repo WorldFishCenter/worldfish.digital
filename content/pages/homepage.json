@@ -30,7 +30,7 @@
       "focus": "center 58%",
       "credit": "Photo: Lorenzo Longobardi / WorldFish",
       "fallback": {
-        "href": "/our-work/sustainable-fisheries",
+        "href": "/our-work/environmental-health-biodiversity",
         "cta": "What we built for it"
       }
     },
@@ -57,7 +57,7 @@
       "focus": "center 68%",
       "credit": "Photo: WorldFish",
       "fallback": {
-        "href": "/our-work/nutrition-security"
+        "href": "/our-work/nutrition-health-food-security"
       }
     }
   ],

@@ -83,9 +83,10 @@ export default function ProductPageClient({ product }) {
     return (
         <Layout>
             <DetailHero
-                kicker="Tool"
+                kicker="Product or service"
                 title={product.name}
                 lead={product.summary}
+                logo={product.logo}
                 facts={heroFacts}
             >
                 <div className="wfKickerRow mt-20">
@@ -149,7 +150,7 @@ export default function ProductPageClient({ product }) {
             {graph && (
                 <section className="section-box wfSectionDark wfPadSection">
                     <div className="container">
-                        <DetailBlock kicker="Ecosystem" title="How this connects">
+                        <DetailBlock kicker="Lineage" title="How this connects">
                             <RelationshipDiagram key={graph.focus} graph={graph} />
                         </DetailBlock>
                     </div>

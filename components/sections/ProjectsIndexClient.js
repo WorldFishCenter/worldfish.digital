@@ -41,7 +41,7 @@ export default function ProjectsIndexClient({ projects }) {
                     </div>
                 </div>
             </section>
-            <section className="section-box wfSectionDark wfPadSection">
+            <section className="section-box wfSectionPaper wfPadSection">
                 <div className="container">
                     <div className="row">
                         <div className="col-lg-9">

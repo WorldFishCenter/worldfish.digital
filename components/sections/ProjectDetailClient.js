@@ -93,6 +93,7 @@ export default function ProjectDetailClient({ project }) {
                 kicker="Initiative"
                 title={project.name}
                 lead={project.summary}
+                logo={project.logo}
                 facts={heroFacts}
             >
                 <div className="wfKickerRow mt-20">

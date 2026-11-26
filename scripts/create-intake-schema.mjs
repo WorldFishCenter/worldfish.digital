@@ -49,25 +49,24 @@ if (!TOKEN) {
 
 /* ---------------------------------------------------------------- vocabularies
    These mirror content/data/taxonomy.json so a synced value maps straight across.
-   Country list is the 16 actually in use plus Other. */
+   Country list is the countries actually in use plus Other. */
 
 const COUNTRIES = ['Global', 'Timor-Leste', 'Kenya', 'Zanzibar', 'Mozambique', 'Malawi',
     'Zambia', 'Nigeria', 'Ghana', 'Malaysia', 'Namibia', 'Eritrea', 'Solomon Islands',
-    'West Africa / CAOPA', 'Guatemala', 'Colombia', 'Other'];
-// 'Shared infrastructure' is an explicit choice, not an inference from a blank cell. The
-// name must match the `crossCutting` entry in content/data/themes.json exactly — that is
-// what maps it to an area slug. A blank still falls back to it, and the build warns when
-// a record relies on that fallback.
-const IMPACT = ['Sustainable Fisheries', 'Productive Aquaculture', 'Nutrition Security',
-    'Climate Adaptation', 'Resilient Livelihoods', 'Better Governance',
-    'Shared Infrastructure'];
+    'West Africa / CAOPA', 'Guatemala', 'Colombia', 'Bangladesh', 'India', "Côte d'Ivoire",
+    'Egypt', 'Other'];
+// The five CGIAR impact areas. A blank falls back to the `crossCutting` entry in
+// content/data/themes.json, and the build warns when a record relies on that fallback.
+const IMPACT = ['Nutrition, health & food security', 'Poverty reduction, livelihoods & jobs',
+    'Gender equality, youth & social inclusion', 'Climate adaptation & mitigation',
+    'Environmental health & biodiversity'];
 const THEMATIC = ['Climate', 'Fisheries', 'Aquaculture', 'Livestock', 'Nutrition',
     'Biosciences & Genetics', 'Gender & Social Inclusion', 'Policy', 'Digital & AI', 'Other'];
 const TOOL_TYPES = ['Platform', 'Application', 'Dashboard', 'API', 'Data Pipeline', 'Model',
     'Algorithm', 'Module', 'Data Product', 'Other'];
 const TOOL_STATUS = ['Prototype', 'Being piloted', 'Available for use', 'Retired'];
 const PROJECT_STATUS = ['Planned', 'Active', 'Completed', 'Cancelled'];
-const AUDIENCE = ['Government Fisheries Officer', 'Researcher / Scientist',
+const AUDIENCE = ['Fisher', 'Government Fisheries Officer', 'Researcher / Scientist',
     'Field Enumerator / Data Collector', 'Extension Officer / NGO', 'Aquaculture Farmer',
     'Private Sector', 'Donor / Investor'];
 const PUB_STATE = ['Under review', 'Live', 'Needs more info', 'Archived'];
@@ -126,7 +125,7 @@ const TOOLS = {
         long('Full description', 'The full explanation, as long as it needs to be. Readers arrive knowing nothing about your work, so cover the problem it addresses, how it works in practice, what it produces and who it is for. If something else in the portfolio has a similar name or does a similar job, say how this one differs. There is no length limit here. A few paragraphs is normal.'),
         sel('Type', TOOL_TYPES, 'What kind of thing it is. Pick the closest match. It is how the site groups entries within a list.'),
         sel('Status', TOOL_STATUS, 'How far it has got. Prototype: built and working, but not yet used outside the team (readiness 0 to 4). Being piloted: in real use with partners while it is still being proven (5 to 6). Available for use: another team could pick it up today (7 to 9). Retired: no longer maintained, which is worth saying rather than leaving it looking current. Keep this in step with Innovation readiness level. The site flags records where the two disagree.'),
-        sel('Impact area(s)', IMPACT, 'The CGIAR impact areas this contributes to. It decides where the record turns up when someone browses the site. If it underpins all of them rather than belonging to one, choose Shared Infrastructure. Leaving it blank is not the same thing.', true),
+        sel('Impact area(s)', IMPACT, 'The CGIAR impact areas this contributes to. It decides where the record turns up when someone browses the site. If it underpins all of them rather than belonging to one, leave it blank.', true),
         sel('Thematic area(s)', THEMATIC, 'The subject areas it touches. Pick as many as apply.', true),
         sel('Country / region', COUNTRIES, 'Everywhere it actually runs or has run. Choose Global if it is not tied to particular countries.', true),
         sel('Who uses it', AUDIENCE, 'The people who open it or use what it produces, rather than everyone who benefits further down the line.', true),

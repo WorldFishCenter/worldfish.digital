@@ -21,7 +21,7 @@ export default function SharedLayer({ data, entries, crossCutting, connectionCou
     if (!entries || entries.length === 0) return null;
 
     return (
-        <section className="section-box wfSectionDark wfPadSection">
+        <section className="section-box wfSectionPaper wfPadSection">
             <div className="container">
                 <p className="wfSectionKicker">{data.kicker}</p>
                 <div className="wfDarkHead">

@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 /**
  * The top of every entity page — impact area, country, initiative, tool.
  *
@@ -9,8 +11,11 @@
  * countries. The rest of the facts still live at the bottom, in the full record; these are
  * only the ones needed to read the page.
  *
- * `leading` is a flag or logo above the title, `media` an image beside it; both are optional
+ * `leading` is a flag above the title, `media` an image beside it; both are optional
  * so the country page, which has both, uses this component rather than its own hero.
+ * `logo` is a synced logo ({ src, width, height }); it sits on a white tile because most
+ * logos are drawn for a light page and vanish on this dark one. Its alt is empty: the
+ * title right after it already says the name.
  * `children` are the actions and pills, under the lead and above the facts.
  */
 function Facts({ facts }) {
@@ -31,11 +36,16 @@ function Facts({ facts }) {
     );
 }
 
-export default function DetailHero({ kicker, title, lead, facts, leading, media, children }) {
+export default function DetailHero({ kicker, title, lead, facts, leading, logo, media, children }) {
     const body = (
         <>
             {kicker && <p className="wfSectionKicker">{kicker}</p>}
             {leading}
+            {logo && (
+                <span className="wfHeroLogo">
+                    <Image src={logo.src} alt="" width={logo.width} height={logo.height} />
+                </span>
+            )}
             {/* The two-column head needs the full container. Beside an image it has only
                 seven columns to split, which turns the lead into a ladder of three-word
                 lines, so it stacks instead. */}

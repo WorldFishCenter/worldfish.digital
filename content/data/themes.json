@@ -1,41 +1,35 @@
 {
-  "_comment": "HAND-MAINTAINED reference list — the sync reads this, it never writes it. The browse axis of the site: the six canonical impact areas plus one cross-cutting entry. `name` must match the option text of the `Impact area(s)` field in Airtable exactly. A tool or initiative with no impact area is filed under the entry marked `crossCutting`. Which tools, initiatives, countries and outcomes belong to an area is derived from the Live records, not stored here.",
+  "_comment": "HAND-MAINTAINED reference list — the sync reads this, it never writes it. The browse axis of the site: the five CGIAR impact areas plus one cross-cutting entry. `name` must match the option text of the `Impact area(s)` field in Airtable exactly. A tool or initiative with no impact area is filed under the entry marked `crossCutting`. Which tools, initiatives, countries and outcomes belong to an area is derived from the Live records, not stored here.",
   "themes": [
     {
-      "slug": "sustainable-fisheries",
-      "name": "Sustainable Fisheries",
-      "tagline": "Catch and effort monitoring, coastal surveillance, stock and fleet evidence",
-      "description": "Turning what fishers land and where they go into evidence that fisheries authorities can act on — from mobile reporting at landing sites through to national dashboards."
+      "slug": "nutrition-health-food-security",
+      "name": "Nutrition, health & food security",
+      "tagline": "Nutrient composition, diets and food supply",
+      "description": "Connecting what is caught and farmed to what people eat: the nutrients aquatic foods supply, who gets them, and the data that links fisheries and aquaculture to diets."
     },
     {
-      "slug": "productive-aquaculture",
-      "name": "Productive Aquaculture",
-      "tagline": "Pond management, feeds, genetics and extension",
-      "description": "Tools for smallholder fish farming: what to feed, when to harvest, which strain to stock, and how extension services reach the farmers who need that advice."
+      "slug": "poverty-reduction-livelihoods-jobs",
+      "name": "Poverty reduction, livelihoods & jobs",
+      "tagline": "Incomes, productivity and the people who fish, farm and trade",
+      "description": "Work on the incomes and jobs that aquatic food systems support: productivity on farms, earnings at sea, and the information people need to make a living from fish."
     },
     {
-      "slug": "nutrition-security",
-      "name": "Nutrition Security",
-      "tagline": "Nutrient composition, post-harvest loss, value chains",
-      "description": "Connecting what comes out of the water to what people actually eat — nutrient profiles, post-harvest handling, and the value chains in between."
+      "slug": "gender-equality-youth-social-inclusion",
+      "name": "Gender equality, youth & social inclusion",
+      "tagline": "Who takes part, who decides and who benefits",
+      "description": "Work on who takes part in aquatic food systems and who benefits from them, including women, young people and the groups most statistics leave out."
     },
     {
-      "slug": "climate-adaptation",
-      "name": "Climate Adaptation",
-      "tagline": "Climate information services, risk profiling, adaptive management",
-      "description": "Helping fishers and farmers plan against a shifting climate: risk profiles, adaptation options, and management that can change as conditions do."
+      "slug": "climate-adaptation-mitigation",
+      "name": "Climate adaptation & mitigation",
+      "tagline": "Climate risk, adaptation options and early warning",
+      "description": "Helping fishers, farmers and the institutions that serve them plan for a changing climate: risk information, adaptation options and warnings that reach people in time."
     },
     {
-      "slug": "resilient-livelihoods",
-      "name": "Resilient Livelihoods",
-      "tagline": "Incomes, equity and household resilience in aquatic food systems",
-      "description": "Work on the livelihoods that aquatic food systems support — income stability, equitable access, and the social dimensions of who benefits."
-    },
-    {
-      "slug": "better-governance",
-      "name": "Better Governance",
-      "tagline": "Policy evidence, co-management, institutional capacity",
-      "description": "Evidence and systems that help institutions govern shared aquatic resources — policy inputs, co-management support, and the data underneath both."
+      "slug": "environmental-health-biodiversity",
+      "name": "Environmental health & biodiversity",
+      "tagline": "Fisheries monitoring, stock status and species at risk",
+      "description": "Evidence for managing aquatic resources within their limits: what is caught and where, the state of fish stocks and vulnerable species, and the data institutions need to govern shared waters."
     },
     {
       "slug": "shared-infrastructure",

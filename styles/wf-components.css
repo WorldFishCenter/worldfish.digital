@@ -1629,6 +1629,18 @@ a.wfMetaPill:hover {
   line-height: 0;
 }
 
+/* An empty leading slot keeps a flagless row aligned with the flagged ones, and drops the
+   border so it reads as "no flag" rather than as a flag that failed to load. */
+.wfEntityLeadBlank {
+  display: block;
+  width: 30px;
+  height: 20px;
+}
+
+.wfEntityLead:has(> .wfEntityLeadBlank) {
+  border-color: transparent;
+}
+
 /* --- Prose block (background / narrative on detail pages) --- */
 .wfProse {
   color: var(--wf-text-slate-300);
@@ -3017,12 +3029,26 @@ body.wf-site .wfPillarBandPaper .wfPillarTitle {
   border-bottom: 1px solid var(--wf-border-ink-subtle);
 }
 
+.wfInitKicker {
+  font-family: var(--wf-font-label);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wf-text-ink-soft);
+  opacity: 0.85;
+  margin: 0 0 8px;
+}
+
+/* Set for a sentence, not for an acronym: the heading is now the initiative's own summary,
+   so it is sized to stay readable at two or three lines rather than to shout one word. */
 .wfInitName {
   font-family: var(--wf-font-heading);
-  font-size: 27px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.2;
-  margin: 0 0 12px;
+  line-height: 1.35;
+  margin: 0 0 14px;
+  max-width: 44ch;
 }
 
 body.wf-site .wfSectionPaper .wfInitName,
@@ -3030,23 +3056,19 @@ body.wf-site .wfSectionPaper .wfInitNameLink {
   color: var(--wf-text-ink);
 }
 
+/* No resting underline: the heading is a sentence now, and a border-bottom draws under
+   every one of its lines, which reads as a mistake rather than as a link. The block carries
+   an explicit link beneath it, so the heading only has to reveal itself on hover and focus. */
 .wfInitNameLink {
   text-decoration: none;
-  border-bottom: 1px solid var(--wf-border-ink-medium);
-  transition: border-color 0.18s ease;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
-.wfInitNameLink:hover {
-  border-bottom-color: var(--wf-color-accent-on-light);
-}
-
-.wfInitSummary {
-  font-family: var(--wf-font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--wf-text-ink-soft);
-  margin: 0 0 16px;
-  max-width: 46ch;
+.wfInitNameLink:hover,
+.wfInitNameLink:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--wf-color-accent-on-light);
 }
 
 .wfInitMeta {
@@ -3150,6 +3172,20 @@ body.wf-site .wfSectionPaper .wfInitNameLink {
    lineage graph) on dark. These are the pieces that order needs.
    ========================================================================== */
 
+/* Synced logos are mostly drawn for light pages; a white tile keeps them legible on the
+   dark hero. Height is fixed so a wide wordmark and a square icon sit at the same weight. */
+.wfHeroLogo {
+  display: inline-flex;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff;
+}
+.wfHeroLogo img {
+  width: auto;
+  height: 44px;
+}
+
 /* The orienting facts in the hero: where it runs, when, who funds it. They are
    the context for everything below, so they sit under the title rather than in
    the record at the foot of the page. A row at desktop width, stacked on phones. */
@@ -3248,25 +3284,29 @@ body.wf-site .wfSectionPaper .wfDetailBlock h3 {
   max-width: 62ch;
 }
 
+.wfInitGroupKicker {
+  font-family: var(--wf-font-label);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wf-text-ink-soft);
+  opacity: 0.85;
+  margin: 0 0 8px;
+}
+
 .wfInitGroupName {
   font-family: var(--wf-font-heading);
-  font-size: 25px;
+  font-size: 20.5px;
   font-weight: 600;
-  line-height: 1.2;
-  margin: 0 0 10px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  max-width: 52ch;
 }
 
 body.wf-site .wfSectionPaper .wfInitGroupName,
 body.wf-site .wfSectionPaper .wfInitGroupName .wfInitNameLink {
   color: var(--wf-text-ink);
-}
-
-.wfInitGroupSummary {
-  font-family: var(--wf-font-body);
-  font-size: 16.5px;
-  line-height: 1.6;
-  color: var(--wf-text-ink-soft);
-  margin: 0 0 12px;
 }
 
 .wfInitGroupMeta {
@@ -3619,5 +3659,238 @@ body.wf-site .wfSectionPaper .wfPanelTitle {
   .wfTabName,
   .wfTabDot {
     transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   INDEX PAGES ON THE LIGHT SURFACE
+
+   The site documents one rule — reading content sits on paper, structural and
+   image-led content on dark — and entity pages followed it while every index
+   page (/our-work, /products, /projects, /countries, /team, /blog) was dark from
+   the hero to the footer. That is also the wrong way round for the content:
+   long, scannable text reads better as dark-on-light, while dark grounds suit
+   image-led bands. So the heroes stay dark, and the lists beneath them move to
+   paper.
+
+   These are the component families that had no light-surface variant yet.
+   EntityLinkList, AreaTags, Prose and the initiative blocks already had one.
+   --------------------------------------------------------------------------- */
+
+/* Filter chips (the /products catalogue) */
+.wfSectionPaper .wfChip {
+  border-color: var(--wf-border-ink-medium);
+  color: var(--wf-text-ink-soft);
+  background: transparent;
+}
+
+.wfSectionPaper .wfChip:hover {
+  border-color: var(--wf-color-accent-on-light);
+  color: var(--wf-text-ink);
+}
+
+.wfSectionPaper .wfChipActive {
+  background: var(--wf-color-accent-on-light);
+  border-color: var(--wf-color-accent-on-light);
+  color: var(--wf-surface-paper);
+}
+
+/* Derived figures above the catalogue */
+.wfSectionPaper .wfFactLine,
+.wfSectionPaper .wfFactStatic,
+.wfSectionPaper .wfMutedLg {
+  color: var(--wf-text-ink-soft);
+}
+
+/* The numbered impact-area index (/our-work) */
+.wfSectionPaper .wfIndexRow {
+  border-bottom-color: var(--wf-border-ink-subtle);
+}
+
+body.wf-site .wfSectionPaper .wfIndexName {
+  color: var(--wf-text-ink);
+}
+
+.wfSectionPaper .wfIndexNum,
+.wfSectionPaper .wfIndexMeta,
+.wfSectionPaper .wfIndexArrow {
+  color: var(--wf-text-ink-soft);
+}
+
+.wfSectionPaper .wfIndexLink:hover .wfIndexName,
+.wfSectionPaper .wfIndexLink:hover .wfIndexNum,
+.wfSectionPaper .wfIndexLink:hover .wfIndexArrow {
+  color: var(--wf-color-accent-on-light);
+}
+
+/* Cards: news (/blog) and people (/team). White on the warm paper rather than
+   the dark panel colour, with the same hairline the lists use. */
+.wfSectionPaper .wfBlogCard,
+.wfSectionPaper .wfFeatureCard {
+  background-color: #ffffff;
+  border-color: var(--wf-border-ink-subtle);
+}
+
+.wfSectionPaper .wfBlogCard:hover,
+.wfSectionPaper .wfFeatureCard:hover {
+  border-color: var(--wf-border-ink-medium);
+}
+
+body.wf-site .wfSectionPaper .wfBlogCardTitle,
+body.wf-site .wfSectionPaper .wfHeadingFeature,
+body.wf-site .wfSectionPaper .wfTitleWhite {
+  color: var(--wf-text-ink);
+}
+
+.wfSectionPaper .wfBlogMeta,
+.wfSectionPaper .wfLinkBlog {
+  color: var(--wf-color-accent-on-light);
+}
+
+.wfSectionPaper .wfBlogBody,
+.wfSectionPaper .wfFeatureBody {
+  color: var(--wf-text-ink-soft);
+}
+
+/* Markdown prose (the privacy policy, post bodies). `.wf-prose` is coloured for the dark
+   shell in styles/app.css, so on paper its paragraphs came out pale grey on cream. These
+   need `body.wf-site` to outrank that file's own `body.wf-site .wf-prose` selectors. */
+body.wf-site .wfSectionPaper .wf-prose,
+body.wf-site .wfSectionPaper .wf-prose p,
+body.wf-site .wfSectionPaper .wf-prose li {
+  color: var(--wf-text-ink-soft);
+}
+
+body.wf-site .wfSectionPaper .wf-prose h1,
+body.wf-site .wfSectionPaper .wf-prose h2,
+body.wf-site .wfSectionPaper .wf-prose h3,
+body.wf-site .wfSectionPaper .wf-prose h4,
+body.wf-site .wfSectionPaper .wf-prose h5,
+body.wf-site .wfSectionPaper .wf-prose h6,
+body.wf-site .wfSectionPaper .wf-prose strong {
+  color: var(--wf-text-ink);
+}
+
+body.wf-site .wfSectionPaper .wf-prose a {
+  color: var(--wf-color-accent-on-light);
+}
+
+/* The flag slot's hairline, which used the dark-surface border token. The empty slot keeps
+   no border at all — this rule has to come after the one above, which is equally specific. */
+.wfSectionPaper .wfEntityLead {
+  border-color: var(--wf-border-ink-subtle);
+}
+
+.wfSectionPaper .wfEntityLead:has(> .wfEntityLeadBlank) {
+  border-color: transparent;
+}
+
+/* The shared layer on the homepage: a ranked list, so it belongs on paper like every other
+   list on the site. Only the deployments row beside it stays dark, because it is a band of
+   screenshots and that is what the dark surface is for. */
+.wfSectionPaper .wfReuseList {
+  border-top-color: var(--wf-border-ink-medium);
+}
+
+.wfSectionPaper .wfReuseRow {
+  border-bottom-color: var(--wf-border-ink-subtle);
+}
+
+.wfSectionPaper .wfReuseLink:hover {
+  background-color: rgba(22, 35, 46, 0.03);
+}
+
+.wfSectionPaper .wfReuseCount {
+  color: var(--wf-color-accent-on-light);
+}
+
+body.wf-site .wfSectionPaper .wfReuseName {
+  color: var(--wf-text-ink);
+}
+
+.wfSectionPaper .wfReuseCountLabel,
+.wfSectionPaper .wfReuseSub,
+.wfSectionPaper .wfReuseType,
+.wfSectionPaper .wfReuseFoot {
+  color: var(--wf-text-ink-soft);
+}
+
+.wfSectionPaper .wfEvidenceLink {
+  color: var(--wf-color-accent-on-light);
+}
+
+/* Section heads that were written for the dark shell and now sit on paper: the two-column
+   head used by the shared layer, and the static leads under the news and catalogue titles. */
+body.wf-site .wfSectionPaper .wfSectionTitle,
+body.wf-site .wfSectionPaper .wfDarkHead .wfSectionTitle {
+  color: var(--wf-text-ink);
+}
+
+.wfSectionPaper .wfDarkHeadLead,
+.wfSectionPaper .wfLeadMdStatic,
+.wfSectionPaper .wfLead {
+  color: var(--wf-text-ink-soft);
+}
+
+.wfSectionPaper .wfSectionKicker {
+  color: var(--wf-color-signal-on-light);
+}
+
+/* Ways into the portfolio, in the hero. A row of counts that are also links: the reader who
+   arrived looking for one product, one programme or one country can leave the first screen
+   straight for it, and the counts say how much there is to find. Plain links rather than
+   buttons — the hero has never carried a call to action, and these are navigation. */
+.wfHeroWays {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 26px 0 0;
+  padding: 0;
+}
+
+.wfHeroWays li {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+/* A separator between items, never before the first or after the last. */
+.wfHeroWays li + li::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--wf-text-slate-400);
+  transform: translateY(-4px);
+}
+
+.wfHeroWay {
+  font-family: var(--wf-font-label);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: var(--wf-text-slate-200);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  padding-bottom: 2px;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.wfHeroWay:hover,
+.wfHeroWay:focus-visible {
+  color: var(--wf-text-on-dark);
+  border-bottom-color: var(--wf-color-accent);
+}
+
+@media (max-width: 575px) {
+  .wfHeroWays {
+    gap: 10px 14px;
+  }
+
+  .wfHeroWays li {
+    gap: 14px;
   }
 }

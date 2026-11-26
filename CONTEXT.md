@@ -33,7 +33,7 @@ its own site is peskas.org.
 **evidence status**. The status is printed beside the claim wherever it appears; that label
 is the guard against unevidenced claims, so it is never optional and never hidden.
 
-**Impact area** — one of the six canonical areas, plus the cross-cutting *Shared
+**Impact area** — one of the five CGIAR impact areas, plus the cross-cutting *Shared
 Infrastructure* entry. The site's browse axis: `/our-work`, the nav, the footer. A `theme`
 in code. Listed by hand in `content/data/themes.json`; a tool or initiative with no impact
 area belongs to the cross-cutting one.

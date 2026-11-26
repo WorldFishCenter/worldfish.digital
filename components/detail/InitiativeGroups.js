@@ -21,6 +21,10 @@ import { productHref, projectHref } from '@/lib/routes.mjs';
  *
  * `countrySlugs` on the heading meta is omitted on a country page, where it would repeat the
  * page's own subject on every row; `excludeArea` does the same for the impact-area page.
+ *
+ * **The acronym is the kicker and the plain sentence is the heading**, as on the homepage:
+ * a reader does not know what FASA or IkanAdapt is, so the summary carries the weight and
+ * the short name labels it. See InitiativeList.
  */
 export default function InitiativeGroups({
     groups,
@@ -63,27 +67,32 @@ export default function InitiativeGroups({
                           .join(' · ')
                     : itemCount(tools.length);
 
+                // Falls back to the short name when an initiative has no summary yet.
+                const heading = initiative
+                    ? initiative.summary || initiative.name
+                    : standalone.lead;
+
                 return (
                     <section
                         key={initiative ? initiative.slug : 'standalone'}
                         className="wfInitGroup"
                     >
                         <header className="wfInitGroupHead">
+                            <p className="wfInitGroupKicker">
+                                {initiative ? initiative.name : standalone.title}
+                            </p>
                             <h3 className="wfInitGroupName">
                                 {initiative ? (
                                     <Link
                                         href={projectHref(initiative.slug)}
                                         className="wfInitNameLink"
                                     >
-                                        {initiative.name}
+                                        {heading}
                                     </Link>
                                 ) : (
-                                    standalone.title
+                                    heading
                                 )}
                             </h3>
-                            <p className="wfInitGroupSummary">
-                                {initiative ? initiative.summary : standalone.lead}
-                            </p>
                             <p className="wfInitGroupMeta">{meta}</p>
                             {initiative && (
                                 <AreaTags

@@ -94,19 +94,18 @@ export function countLabel(n, singular, plural) {
  *
  * The colour is a recognition aid, never the message: an area tag always prints its name
  * beside the dot, so the tags work in greyscale, in print and for a colourblind reader. Hues
- * are muted and mid-value so seven of them still read as one family rather than a rainbow
+ * are muted and mid-value so six of them still read as one family rather than a rainbow
  * against the site's deep navy and paper.
  *
  * Keyed by slug and falling back to neutral, so an impact area added in Airtable renders
  * correctly — in grey — the moment it goes Live, without anyone touching this file.
  */
 export const AREA_COLOR = {
-    'sustainable-fisheries': '#3e96b0', // water — the house accent
-    'productive-aquaculture': '#4f9e6e', // farming
-    'nutrition-security': '#c4603a', // food
-    'climate-adaptation': '#c9a52b', // heat
-    'resilient-livelihoods': '#9079b5', // people
-    'better-governance': '#5580c0', // institutions
+    'nutrition-health-food-security': '#c4603a', // food
+    'poverty-reduction-livelihoods-jobs': '#4f9e6e', // growth
+    'gender-equality-youth-social-inclusion': '#9079b5', // people
+    'climate-adaptation-mitigation': '#c9a52b', // heat
+    'environmental-health-biodiversity': '#3e96b0', // water — the house accent
     'shared-infrastructure': '#8fa0b0', // cross-cutting: deliberately neutral
 };
 

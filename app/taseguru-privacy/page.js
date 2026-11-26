@@ -1,5 +1,4 @@
 import Layout from '@/components/layout/Layout';
-import Link from 'next/link';
 import RichText from '@/components/content/RichText';
 import { DEFAULT_METADATA } from '@/lib/constants';
 import data from '@/content/pages/taseguru-privacy.json';
@@ -36,30 +35,21 @@ export default function TaseguruPrivacy() {
                     </div>
                 </div>
             </section>
-            <section className="section-box wfSectionDark wfPadSectionMdBottom">
+            {/* A legal document is pure reading matter, so it sits on paper like every other
+                body of text on the site. The table of contents is gone: it held one entry,
+                linking to a heading two inches to its right whose text repeated the page
+                title above it. The policy prose is the content; the title is in the hero. */}
+            <section className="section-box wfSectionPaper wfPadSectionMdBottom">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-2">
-                            <div className="table-of-content">
-                                <h6 className="mb-15">Table of content</h6>
-                                <ul>
-                                    {data.tableOfContents.map((item) => (
-                                        <li key={item.id}>
-                                            <Link href={`#${item.id}`}>{item.label}</Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
                         <div className="col-lg-8">
-                            <div className="single-detail wf-prose">
+                            <div className="wfProse">
                                 {data.sections.map((section) => (
-                                    <div key={section.id}>
-                                        <h6 className="mt-35 mb-25" id={section.id}>
-                                            {section.title}
-                                        </h6>
-                                        <RichText content={section.body} className="wf-prose" />
-                                    </div>
+                                    <RichText
+                                        key={section.id}
+                                        content={section.body}
+                                        className="wf-prose"
+                                    />
                                 ))}
                                 {data.footerNote && (
                                     <p className="wfMuted mt-50">{data.footerNote}</p>

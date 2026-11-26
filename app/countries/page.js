@@ -11,5 +11,14 @@ export const metadata = {
 export default function CountriesPage() {
     const countries = getCountries();
 
-    return <CountriesIndexClient countries={countries} markers={buildCountryMarkers(countries)} />;
+    // Alphabetical, with Global first: it is a scope, not a place, so it has no position in
+    // the alphabet a reader would look for it in. Unsorted, this list came out in the order
+    // records happened to be created.
+    const ordered = [...countries].sort((a, b) => {
+        if (a.slug === 'global') return -1;
+        if (b.slug === 'global') return 1;
+        return a.name.localeCompare(b.name);
+    });
+
+    return <CountriesIndexClient countries={ordered} markers={buildCountryMarkers(countries)} />;
 }

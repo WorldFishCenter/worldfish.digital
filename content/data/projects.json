@@ -6,13 +6,12 @@
       "name": "IkanAdapt",
       "fullName": "IkanAdapt — Enabling fisheries and aquaculture stakeholders in Timor-Leste to adapt to climate change, increase resilience and conserve biodiversity",
       "summary": "Helps fishing and fish-farming communities in Timor-Leste adapt to climate change and build resilience using nature-based solutions that also protect biodiversity.",
-      "description": "Timor-Leste faces significant challenges in addressing climate change impacts, protecting biodiversity and sustainably managing its aquatic and coastal resources. Contributing factors include weak governance, limited organizational and technical capacity and knowledge, and limited resources for developing and implementing adaptation and biodiversity plans.\n\nIkanAdapt aims to support fishery- and aquaculture-dependent communities to become more resilient to climate variability and change, using nature-based solutions that benefit both communities and biodiversity. It directly addresses five of the seven priorities in the National Adaptation Plan: risk management capacity-building, addressing the needs of vulnerable communities, ecosystem-based coastal disaster risk reduction, sustainable land management, and climate-resilient livelihoods.\n\nThe project builds on existing government and partner programmes and emerging good practice, applying the Ecosystem Approach to Fisheries and Aquaculture (EAF/EAA) and Ecosystem-based Adaptation (EbA) following the principles of Nature-based Solutions. Implementation is led by WorldFish in close collaboration with the Timor-Leste Directorate for Fisheries, Aquaculture and Marine Resources Management and FAO.\n\nIt works through three outcome areas:\n1. Enabling national fisheries and aquaculture policies, programmes, legal frameworks and local management institutions to address climate change, current variability and biodiversity conservation.\n2. Enhancing climate change adaptation and biodiversity conservation capacity and practices in fishing and fish-farming communities (coastal and inland).\n3. Strengthening institutional capacity through climate- and biodiversity-related information systems, information management and monitoring operations.",
+      "description": "Timor-Leste's fishing and fish-farming communities are exposed to climate variability and change, while the institutions that should help them adapt have limited staff, technical capacity and resources for planning.\nIkanAdapt supports those communities to become more resilient using nature-based solutions that also conserve biodiversity. WorldFish leads it with the Directorate for Fisheries, Aquaculture and Marine Resources Management and FAO. It works on three fronts: policies, laws and local management institutions that take climate change into account; adaptation and conservation practices in coastal and inland communities; and the information systems and monitoring the fisheries authorities need. It addresses five of the seven priorities in the country's National Adaptation Plan.\nIts digital work sits in the third strand. Its main product is Taseguru, a safety-at-sea app for fishers run by the government: weather forecasts, video guidance for emergencies, incident and illegal-fishing reports, and a channel for official announcements.",
       "status": "Active",
       "impactAreas": [
-        "Climate Adaptation",
-        "Resilient Livelihoods",
-        "Sustainable Fisheries",
-        "Productive Aquaculture"
+        "Climate adaptation & mitigation",
+        "Environmental health & biodiversity",
+        "Poverty reduction, livelihoods & jobs"
       ],
       "thematicAreas": [
         "Climate",
@@ -21,10 +20,9 @@
         "Policy"
       ],
       "themeSlugs": [
-        "climate-adaptation",
-        "resilient-livelihoods",
-        "sustainable-fisheries",
-        "productive-aquaculture"
+        "climate-adaptation-mitigation",
+        "environmental-health-biodiversity",
+        "poverty-reduction-livelihoods-jobs"
       ],
       "countrySlugs": [
         "timor-leste"
@@ -55,13 +53,14 @@
     {
       "slug": "peskas",
       "name": "Peskas",
-      "fullName": "Peskas — open-source digital platform for small-scale fisheries",
-      "summary": "An open-source platform that turns what small-scale fishers land and where they go into validated catch, effort and revenue data that fisheries agencies can act on.",
-      "description": "Peskas is modular rather than monolithic: per-country data pipelines ingest landing surveys (KoboToolbox) and boat GPS tracks (Pelagic Data Systems), process them through a shared R library, and publish validated data to national dashboards, a regional portal, an API and a fisher-facing app.\n\nThe design point is reuse. A country joining the platform does not get a bespoke build — it gets the shared pipeline and portal configured for its fleet, its surveys and its authority. That is why the marginal cost of the next country is lower than the last.\n\nStarted in Timor-Leste and now running with national fisheries institutions in Kenya, Zanzibar, Mozambique and Malawi, with Malaysia in preparation.",
+      "fullName": "Peskas: open-source monitoring for small-scale fisheries",
+      "summary": "An open-source system that turns records of what small-scale fishers land, and where their boats go, into checked catch, effort and revenue data for national fisheries agencies.",
+      "description": "Most governments have no regular figures for how much their small-scale fisheries catch, where, by whom, or what it earns, so management decisions rest on little evidence.\nPeskas builds those figures from data that can be collected routinely. Enumerators record landings at landing sites on KoboToolbox, a free mobile survey app, and some boats carry solar GPS trackers from Pelagic Data Systems. A data pipeline for each country checks every survey record for likely errors, sends suspect records to fisheries staff for review, and combines surveys and tracks into estimates of catch, effort and revenue for the whole fleet. All four country pipelines run on one shared code library.\nThe results are published as public dashboards for each country and a regional map, through a data API for researchers and partner systems, and in an app that gives fishers their own trip records. Timor-Leste's validated landings are also released every month as an open dataset on Harvard Dataverse.\nPeskas began in Timor-Leste in 2016 with the fisheries ministry, which adopted it as the national monitoring system. It now also runs in Kenya with the Kenya Fisheries Service and the Wildlife Conservation Society, in Zanzibar with ZAFIRI, and in Mozambique with DINAPA.",
       "status": "Active",
       "impactAreas": [
-        "Sustainable Fisheries",
-        "Better Governance"
+        "Environmental health & biodiversity",
+        "Poverty reduction, livelihoods & jobs",
+        "Nutrition, health & food security"
       ],
       "thematicAreas": [
         "Fisheries",
@@ -69,34 +68,35 @@
         "Policy"
       ],
       "themeSlugs": [
-        "sustainable-fisheries",
-        "better-governance"
+        "environmental-health-biodiversity",
+        "poverty-reduction-livelihoods-jobs",
+        "nutrition-health-food-security"
       ],
       "countrySlugs": [
         "timor-leste",
         "kenya",
         "zanzibar",
-        "mozambique",
-        "malawi",
-        "malaysia"
+        "mozambique"
       ],
       "startDate": "2016-01-01",
       "endDate": null,
       "lead": "Alex Tilley",
-      "leadEmail": "a.tilley@cgiar.org",
+      "leadEmail": "peskas.platform@gmail.com",
       "funders": [
         "Norway / NORAD",
         "Minderoo Foundation",
         "ACIAR",
         "Swedbio",
-        "WorldFish / CGIAR"
+        "WorldFish / CGIAR",
+        "Foreign, Commonwealth and Development Office (FCDO), UK"
       ],
       "partners": [
         "Ministry of Agriculture, Livestock, Fisheries and Forestry (Timor-Leste)",
-        "Kenya Marine and Fisheries Research Institute (KEFS)",
+        "Kenya Fisheries Service (KeFS)",
         "Wildlife Conservation Society (WCS)",
-        "Department of Fisheries Development, Zanzibar",
-        "DINAPA — National Directorate of Fisheries and Aquaculture (Mozambique)"
+        "Zanzibar Fisheries and Marine Resources Research Institute (ZAFIRI)",
+        "National Directorate of Fisheries and Aquaculture (DINAPA), Mozambique",
+        "Pelagic Data Systems"
       ],
       "sdgs": [
         "SDG 2 – Zero Hunger",
@@ -131,7 +131,11 @@
           "credit": null
         }
       ],
-      "logo": null,
+      "logo": {
+        "src": "/assets/portfolio/initiatives/peskas-logo.png",
+        "width": 800,
+        "height": 146
+      },
       "publications": [
         {
           "label": "Peskas platform website",
@@ -168,43 +172,96 @@
       ]
     },
     {
+      "slug": "climate-resilient",
+      "name": "Climate-resilient aquatic food systems",
+      "fullName": "Climate-resilient aquatic food systems",
+      "summary": "Making sure that the people who fish, farm, process and trade aquatic foods – especially the most vulnerable – have the knowledge, resources and voice to adapt to a changing climate, securing good livelihoods, nutritious diets and well-being within healthy ecosystems.",
+      "description": "Fish and other aquatic foods nourish billions of people and support the livelihoods of some 600 million, many in coastal, delta and inland communities on the frontline of climate change. Rising temperatures, floods, droughts, salinity intrusion and shifting fish stocks already threaten their incomes and food security. Yet aquatic foods remain largely missing from adaptation plans and climate finance. WorldFish works to change this by making aquatic foods part of the climate solution. As the CGIAR center dedicated to fisheries and aquaculture, we combine interdisciplinary science with long-term presence in vulnerable communities. We assess climate risks and priorities, and co-design bundles of climate-adaptive solutions with the people who use them, from early warning systems to climate-resilient farming practices and improved processing. We also strengthen the capacity of communities and local institutions to make adaptation decisions and act on them. Together with partners, we scale what works through policy, inclusive finance and business models, so that people who fish, farm, process and trade aquatic foods, especially the most vulnerable, can adapt to a changing climate.",
+      "status": "Active",
+      "impactAreas": [
+        "Climate adaptation & mitigation",
+        "Nutrition, health & food security"
+      ],
+      "thematicAreas": [
+        "Climate",
+        "Fisheries",
+        "Aquaculture",
+        "Gender & Social Inclusion",
+        "Digital & AI",
+        "Policy"
+      ],
+      "themeSlugs": [
+        "climate-adaptation-mitigation",
+        "nutrition-health-food-security"
+      ],
+      "countrySlugs": [
+        "global",
+        "timor-leste",
+        "zambia"
+      ],
+      "startDate": "2025-01-01",
+      "endDate": null,
+      "lead": "Michelle Tigchelaar",
+      "leadEmail": "m.tigchelaar@cgiar.org",
+      "funders": [
+        "CGIAR",
+        "GEF"
+      ],
+      "partners": [],
+      "sdgs": [
+        "SDG 13 – Climate Action"
+      ],
+      "url": null,
+      "hero": null,
+      "screenshots": [],
+      "logo": null,
+      "publications": []
+    },
+    {
       "slug": "fasa",
       "name": "FASA",
       "fullName": "Development and Scaling of Sustainable Feeds for Resilient Aquatic Food Systems in Sub-Saharan Africa",
-      "summary": "Making better fish feed decisions possible for smallholder farmers in sub-Saharan Africa, where imported feed is the largest cost and the biggest constraint on growth.",
-      "description": "Feed is typically the dominant cost in smallholder aquaculture, and formulating it well requires nutrition data and optimisation expertise that farmers and local feed producers rarely have access to.\n\nFASA assembles the reference data needed to answer the question — species nutrient requirements, ingredient composition, and worked formulations — and puts a least-cost formulation tool on top of it, so a decision that normally needs a feed nutritionist can be made locally with locally available ingredients.",
+      "summary": "Develops low-cost fish feeds from locally available ingredients for smallholder fish farmers in Kenya, Nigeria and Zambia, and a digital tool to formulate them.",
+      "description": "Feed is the largest cost for smallholder fish farmers in sub-Saharan Africa, and good commercial feed is often too expensive or hard to find. Farmers and small feed producers rarely have the nutrition data or the specialist software needed to make good feed from what is available locally.\nFASA works on both sides of the problem. Partners analyse the nutritional value of local and novel ingredients, run digestibility trials, measure the nutrient needs of improved strains of Nile tilapia and African catfish, and test feeds on farms in Kenya, Nigeria and Zambia.\nSince a 2026 redesign the project's main output is digital. A feed formulation engine combines the International Aquaculture Feed Formulation Database with FASA's own laboratory analyses of local ingredients and country prices, and works out the cheapest feed that meets a fish's needs from the ingredients a farmer can get. FishMix is the app through which farmers, feed producers and extension services use it, so they can keep doing so after the project ends.",
       "status": "Active",
       "impactAreas": [
-        "Productive Aquaculture",
-        "Climate Adaptation"
+        "Poverty reduction, livelihoods & jobs",
+        "Environmental health & biodiversity"
       ],
       "thematicAreas": [
         "Aquaculture",
         "Climate"
       ],
       "themeSlugs": [
-        "productive-aquaculture",
-        "climate-adaptation"
+        "poverty-reduction-livelihoods-jobs",
+        "environmental-health-biodiversity"
       ],
       "countrySlugs": [
         "kenya",
         "nigeria",
         "zambia"
       ],
-      "startDate": null,
-      "endDate": null,
-      "lead": "M. Owen",
+      "startDate": "2022-07-01",
+      "endDate": "2028-11-30",
+      "lead": "Matthew Owen",
       "leadEmail": "m.owen@cgiar.org",
       "funders": [
-        "Nanmo / FCDO"
+        "Norwegian Agency for Development Cooperation (Norad)"
       ],
-      "partners": [],
+      "partners": [
+        "West and Central African Council for Agricultural Research and Development (CORAF)",
+        "International Centre of Insect Physiology and Ecology (icipe)",
+        "International Institute of Tropical Agriculture (IITA)",
+        "Swedish University of Agricultural Sciences (SLU)",
+        "Ministry of Fisheries and Livestock, Zambia",
+        "Natural Resources Development College, Zambia"
+      ],
       "sdgs": [
         "SDG 2 – Zero Hunger",
         "SDG 8 – Decent Work",
         "SDG 13 – Climate Action"
       ],
-      "url": null,
+      "url": "https://worldfishcenter.org/project/development-and-scaling-sustainable-feeds-resilient-aquatic-food-systems-sub-saharan-africa",
       "hero": {
         "src": "/assets/portfolio/initiatives/fasa-hero.jpg",
         "width": 1016,

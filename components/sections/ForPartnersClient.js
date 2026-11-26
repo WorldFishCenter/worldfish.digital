@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Layout from '../layout/Layout';
-import ThemeIndexList from '../detail/ThemeIndexList';
 import DetailFacts from '../detail/DetailFacts';
 
 /**
@@ -17,7 +16,7 @@ import DetailFacts from '../detail/DetailFacts';
  * `audiences` and `funders` are read off the Live tools and initiatives. Both sections
  * drop out while there is nothing published to derive them from.
  */
-export default function ForPartnersClient({ themes, funders, audiences, contactEmails, unlocks }) {
+export default function ForPartnersClient({ funders, audiences, contactEmails, unlocks }) {
     return (
         <Layout>
             <section className="section-box wfSectionDark wfPadHeroSm">
@@ -52,18 +51,13 @@ export default function ForPartnersClient({ themes, funders, audiences, contactE
                         <Link href="/countries" className="wfBtnInk">
                             Where it runs
                         </Link>
+                        <Link href="/our-work" className="wfBtnInkGhost">
+                            By impact area
+                        </Link>
                         <Link href="/products" className="wfBtnInkGhost">
                             Browse everything
                         </Link>
                     </div>
-                </div>
-            </section>
-
-            <section className="section-box wfSectionDark wfPadSection">
-                <div className="container">
-                    <p className="wfSectionKicker">Portfolio</p>
-                    <h2 className="wfSectionTitle">The areas we build across</h2>
-                    <ThemeIndexList themes={themes} showStats />
                 </div>
             </section>
 
@@ -75,7 +69,7 @@ export default function ForPartnersClient({ themes, funders, audiences, contactE
             />
 
             {funders.length > 0 && (
-                <section className="section-box wfSectionDark wfPadSection">
+                <section className="section-box wfSectionPaper wfPadSection">
                     <div className="container">
                         <p className="wfSectionKicker">Support</p>
                         <h2 className="wfSectionTitle">Who funds this work</h2>
